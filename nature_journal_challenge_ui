@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature Journal – App UI</title>
+
+<style>
+:root {
+  --bg: #fbfcf8;
+  --ink: #29382f;
+  --muted: #68766d;
+  --line: #d3ddd3;
+  --green: #8eaa96;
+  --green-dark: #496653;
+  --pale: #eef4ee;
+  --button: #b6d4bb;
+  --pastell: #dae9d7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #e9eee9;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.phone {
+  width: min(100%, 390px);
+  min-height: 780px;
+  background: var(--bg);
+  border: 1px solid #aab5ab;
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 12px 32px #26352d18;
+}
+
+header {
+  height: 62px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  padding: 0 10px;
+  background: var(--pastell);
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  background: var(--pale);
+}
+
+.menu-button span {
+  height: 2px;
+  width: 24px;
+  background: var(--ink);
+  display: block;
+}
+
+.app-name {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.badges {
+  min-height: 62px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.badge-list {
+  display: flex;
+  gap: 12px;
+}
+
+.badge {
+  width: 27px;
+  height: 27px;
+  border: 1.5px solid #91a294;
+  border-radius: 50%;
+  background: var(--pastell);
+}
+
+main {
+  flex: 1;
+  padding: 19px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.subheading {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+h2 + .subheading {
+  margin-top: 6px;
+}
+
+.image-placeholder {
+  height: 145px;
+  width: 100%;
+  border: 1px dashed #aab9ac;
+  border-radius: 9px;
+  background: #f1f5f0;
+  display: grid;
+  place-items: center;
+  color: #78877c;
+  font-size: 14px;
+}
+
+.description {
+  margin: 0;
+  color: #58665d;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.description + .small-button {
+  margin-top: -4px;
+}
+
+.small-button {
+  align-self: flex-start;
+  border: 1px solid #b8cbbb;
+  border-radius: 22px;
+  background: var(--pastell);
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 22px;
+  cursor: pointer;
+}
+
+.small-button:hover {
+  background: var(--button);
+}
+
+.small-button:active {
+  transform: scale(.97);
+}
+
+footer {
+  padding: 14px 18px 20px;
+  background: white;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+}
+
+.start {
+  min-width: 132px;
+  padding: 11px 25px;
+  border: 1px solid #91b59a;
+  border-radius: 24px;
+  background: var(--button);
+  color: #294333;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.start:hover {
+  background: var(--green);
+}
+
+.start:active {
+  transform: scale(.97);
+}
+
+.menu-panel {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  top: 61px;
+  left: 10px;
+  width: 210px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 8px 24px #26352d20;
+}
+
+.menu-panel.open {
+  display: block;
+}
+
+.menu-item {
+  padding: 11px 10px;
+  border-radius: 7px;
+  color: #758278;
+  font-size: 14px;
+}
+
+.menu-item:hover {
+  background: var(--pale);
+}
+
+@media(max-height: 820px) {
+  .phone {
+    min-height: 700px;
+  }
+
+  main {
+    gap: 22px;
+    padding-top: 16px;
+  }
+
+  .image-placeholder {
+    height: 125px;
+  }
+}
+
+@media(max-width: 420px) {
+  body {
+    padding: 0;
+  }
+
+  .phone {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<header>
+  <button class="menu-button" id="menuButton"
+  aria-label="Menü öffnen" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="app-name">App Name</div>
+  <div></div>
+</header>
+
+<nav class="menu-panel" id="menuPanel" aria-label="Menü">
+  <div class="menu-item">Gallerie</div>
+  <div class="menu-item">Challenges</div>
+  <div class="menu-item">Badges</div>
+  <div class="menu-item">Filter</div>
+  <div class="menu-item">Settings</div>
+</nav>
+
+<section class="badges">
+  <span class="label">Badges</span>
+
+  <div class="badge-list">
+    <span class="badge"></span>
+    <span class="badge"></span>
+    <span class="badge"></span>
+  </div>
+</section>
+
+<main>
+
+  <section class="challenge">
+    <h2>Challenges</h2>
+
+    <p class="subheading">Jahreszeiten Challenge</p>
+
+    <div class="image-placeholder">
+      Bild-Platzhalter - Winzer zb
+    </div>
+
+    <p class="description">
+      Kurzer Beschreibungstext zur Jahreszeiten Challenge.
+      Hier steht, was zu tun ist. xxx
+    </p>
+
+    <button class="small-button" type="button">
+      Start
+    </button>
+  </section>
+
+  <section class="challenge">
+
+    <p class="subheading">Monthly Challenge</p>
+
+    <div class="image-placeholder">
+      Bild-Platzhalter - zb über Bäume ohne Blätter
+    </div>
+
+    <p class="description">
+      Kurzer Beschreibungstext zur Monthly Challenge.
+      Hier steht, was zu tun ist. xxx
+    </p>
+
+    <button class="small-button" type="button">
+      Start
+    </button>
+
+  </section>
+
+</main>
+
+<footer>
+  <button class="start" id="startButton" type="button">
+    Start
+  </button>
+</footer>
+
+</div>
+
+<script>
+const menuButton = document.getElementById('menuButton');
+const menuPanel = document.getElementById('menuPanel');
+
+menuButton.addEventListener('click', () => {
+  const open = menuPanel.classList.toggle('open');
+
+  menuButton.setAttribute('aria-expanded', String(open));
+
+  menuButton.setAttribute(
+    'aria-label',
+    open ? 'Menü schließen' : 'Menü öffnen'
+  );
+});
+</script>
+
+</body>
+</html>
