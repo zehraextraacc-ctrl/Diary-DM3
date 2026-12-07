@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NaJo – Jahreszeiten Challenge</title>
+
+    <style>
+      :root {
+        --bg: #fbfcf8;
+        --ink: #29382f;
+        --muted: #68766d;
+        --line: #d3ddd3;
+        --green-dark: #496653;
+        --pastell: #dae9d7;
+        --button: #b6d4bb;
+        --pale: #eef4ee;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e9eee8;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .top-space {
+        height: max(10px, env(safe-area-inset-top));
+        background: var(--pastell);
+        flex-shrink: 0;
+      }
+      .app {
+        width: 100%;
+        max-width: 390px;
+        min-height: 100vh;
+        margin: 0 auto;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        height: 62px;
+        background: var(--pastell);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .logo {
+        font-size: 23px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: var(--green-dark);
+      }
+      .badges-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .badges-heading {
+        font-size: 14px;
+        font-weight: 500;
+        margin: 0;
+      }
+      .badges {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .badge-icon {
+        width: 27px;
+        height: 27px;
+        stroke: var(--green-dark);
+        fill: none;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      main {
+        flex: 1;
+        padding: 22px 22px 25px;
+      }
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--green-dark);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 22px;
+      }
+      .back-button svg {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      h1 {
+        font-size: 23px;
+        font-weight: 600;
+        margin: 0 0 9px;
+      }
+      .intro {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0 0 20px;
+      }
+      .challenge-image {
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+        display: block;
+        border-radius: 7px;
+        margin-bottom: 20px;
+      }
+      .info-card {
+        background: var(--pale);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+      .info-card h2 {
+        font-size: 17px;
+        font-weight: 500;
+        margin: 0 0 9px;
+      }
+      .info-card p {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+        margin: 0;
+      }
+      .task-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 10px;
+      }
+      .task-list {
+        padding-left: 19px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .start-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--green-dark);
+        border-radius: 4px;
+        background: var(--button);
+        color: var(--ink);
+        font-size: 14px;
+        text-decoration: none;
+        margin-top: 22px;
+      }
+      nav {
+        height: 68px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        width: 100%;
+        flex-shrink: 0;
+        background: var(--bg);
+      }
+      .nav-item {
+        width: 25%;
+        flex: 0 0 25%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .nav-item svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .nav-item.active {
+        color: var(--green-dark);
+        font-weight: 600;
+      }
+      .nav-item:active svg {
+        transform: scale(0.9);
+      }
+      @media (min-width: 500px) {
+        .app {
+          margin-top: 20px;
+          margin-bottom: 20px;
+          min-height: calc(100vh - 40px);
+          border-radius: 12px;
+          overflow: hidden;
+        }
+      }
+
+      /* ===== NaJo: einheitliches Grunddesign auf allen Seiten ===== */
+      html {
+        min-height: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: #e9eee9;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .phone,
+      .app {
+        width: min(100%, 390px);
+        min-height: 780px;
+        margin: 0 auto;
+        background: var(--bg);
+        border: 1px solid #aab5ab;
+        border-radius: 26px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        box-shadow: 0 12px 32px #26352d18;
+      }
+      .top-space {
+        height: max(10px, env(safe-area-inset-top));
+        min-height: 10px;
+        flex: 0 0 max(10px, env(safe-area-inset-top));
+        background: var(--pastell);
+      }
+      header {
+        height: 62px;
+        min-height: 62px;
+        flex: 0 0 62px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--pastell);
+        border-bottom: 1px solid var(--line);
+      }
+      .app-name,
+      .logo {
+        margin: 0;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 17px;
+        line-height: 1;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      .badges,
+      .badges-section {
+        min-height: 62px;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .label,
+      .badges-heading {
+        margin: 0;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 1.2;
+        font-weight: 600;
+      }
+      .badge-list,
+      .badges {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+      .badge {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        min-height: 31px;
+        border: 1.5px solid #91a294;
+        border-radius: 50%;
+        background: var(--pastell);
+        display: grid;
+        place-items: center;
+      }
+      .badge svg,
+      .badge-icon {
+        width: 19px;
+        height: 19px;
+        padding: 0;
+        stroke: var(--green-dark);
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .badge-icon {
+        box-sizing: border-box;
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        min-height: 31px;
+        padding: 5px;
+        border: 1.5px solid #91a294;
+        border-radius: 50%;
+        background: var(--pastell);
+      }
+      main {
+        flex: 1 0 auto;
+      }
+      footer,
+      nav {
+        width: 100%;
+        height: 68px;
+        min-height: 68px;
+        flex: 0 0 68px;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: #fff;
+        border-top: 1px solid var(--line);
+      }
+      .nav-item {
+        width: 25%;
+        min-width: 0;
+        height: 100%;
+        flex: 0 0 25%;
+        box-sizing: border-box;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--muted);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        line-height: 1.1;
+        font-weight: 400;
+        text-align: center;
+        text-decoration: none;
+      }
+      .nav-item svg {
+        display: block;
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+        fill: none;
+        stroke: var(--green-dark);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .nav-item.active {
+        color: var(--green-dark);
+        font-weight: 600;
+      }
+      .nav-item:active,
+      .nav-item:active svg {
+        transform: scale(0.9);
+      }
+      @media (max-width: 420px) {
+        body {
+          min-height: 100vh;
+          padding: 0;
+          display: block;
+          background: var(--bg);
+        }
+        .phone,
+        .app {
+          width: 100%;
+          min-height: 100vh;
+          margin: 0;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+
+      /* Gemeinsame NaJo-Elemente: auf allen Seiten identisch */
+      header .app-name,
+      header .logo {
+        color: #68766d !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 19px !important;
+        line-height: 1 !important;
+        font-weight: 600 !important;
+        letter-spacing: 0 !important;
+      }
+      section.badges {
+        min-height: 62px !important;
+        padding: 10px 18px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        background: #fff !important;
+        border-bottom: 1px solid var(--line) !important;
+      }
+      section.badges > .label {
+        flex: 0 0 auto !important;
+      }
+      section.badges .badge-list {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 12px !important;
+        margin-left: auto !important;
+      }
+      section.badges .badge {
+        width: 31px !important;
+        height: 31px !important;
+        min-width: 31px !important;
+        min-height: 31px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        display: grid !important;
+        place-items: center !important;
+        border: 1.5px solid #91a294 !important;
+        border-radius: 50% !important;
+        background: var(--pastell) !important;
+      }
+      section.badges .badge svg {
+        display: block !important;
+        width: 19px !important;
+        height: 19px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        fill: none !important;
+        stroke: var(--green-dark) !important;
+        stroke-width: 1.5 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+      }
+      .nav-item svg {
+        width: 23px !important;
+        height: 23px !important;
+        flex: 0 0 23px !important;
+      }
+
+      /* Einheitliche NaJo-Navigation: immer vier gleich große Bereiche */
+      .najo-nav,
+      footer.najo-nav {
+        width: 100%;
+        height: 68px;
+        min-height: 68px;
+        flex: 0 0 68px;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: #fff;
+        border-top: 1px solid var(--line);
+      }
+      .najo-nav .nav-item {
+        width: 25%;
+        min-width: 0;
+        height: 100%;
+        flex: 0 0 25%;
+        box-sizing: border-box;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--muted);
+        font:
+          11px Arial,
+          Helvetica,
+          sans-serif;
+        text-decoration: none;
+        text-align: center;
+        background: transparent;
+      }
+      .najo-nav .nav-item svg {
+        display: block;
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+        fill: none;
+        stroke: var(--green-dark);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .najo-nav .nav-item:active {
+        transform: scale(0.94);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <div class="top-space"></div>
+
+      <header><div class="logo">NaJo</div></header>
+
+      <section class="badges">
+        <span class="label">Badges</span>
+
+        <div class="badge-list">
+          <!-- BLATT -->
+
+          <span class="badge" title="Naturentdecker">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 4C10 4 5 8 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z" />
+              <path d="M4 21c3-6 7-9 13-13" />
+            </svg>
+          </span>
+
+          <!-- BLÜTE -->
+
+          <span class="badge" title="Blütenfreund">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c-3-1-5-4-3-6 2-2 4 1 3 6Z" />
+              <path d="M12 12c1-3 4-5 6-3 2 2-1 4-6 3Z" />
+              <path d="M12 12c3 1 5 4 3 6-2 2-4-1-3-6Z" />
+              <path d="M12 12c-1 3-4 5-6 3-2-2 1-4 6-3Z" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </span>
+
+          <!-- SONNE -->
+
+          <span class="badge" title="Sonnensammler">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"
+              />
+            </svg>
+          </span>
+        </div>
+      </section>
+
+      <main>
+        <a class="back-button" href="NaJo_Challenge_UI.html">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6M9 12h12" /></svg>
+          Zurück zu Challenges
+        </a>
+
+        <h1>Jahreszeiten Challenge</h1>
+        <p class="intro">
+          Entdecke, wie sich die Natur im Laufe der Jahreszeiten verändert. Nimm
+          dir Zeit, deine Umgebung aufmerksam zu beobachten.
+        </p>
+
+        <img
+          class="challenge-image"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Dense%2C_snow-covered_forest_in_Northern_Ontario_during_late_winter.jpg"
+          alt="Verschneiter Winterwald"
+        />
+
+        <section class="info-card">
+          <h2>Winter entdecken</h2>
+          <p>
+            Im Winter verändert sich die Natur. Viele Bäume verlieren ihre
+            Blätter, manche Pflanzen bleiben grün und die Landschaft wirkt durch
+            Schnee und Licht ganz anders.
+          </p>
+        </section>
+
+        <h2 class="task-title">Deine Aufgabe</h2>
+        <ul class="task-list">
+          <li>Suche dir ein interessantes Naturmotiv.</li>
+          <li>Achte auf Farben, Formen und Strukturen.</li>
+          <li>Beobachte Äste, Blätter und Licht.</li>
+          <li>Halte deine Entdeckung in einer Zeichnung fest.</li>
+        </ul>
+
+        <a class="start-button" href="NaJo_Journal_UI.html">
+          Journal starten
+        </a>
+      </main>
+
+      <footer class="najo-nav">
+        <a class="nav-item" href="NaJo_Start_UI.html" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" /></svg
+          ><span>Home</span>
+        </a>
+        <a class="nav-item" href="NaJo_Galerie_UI.html" aria-label="Galerie">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" /></svg
+          ><span>Galerie</span>
+        </a>
+        <a
+          class="nav-item"
+          href="NaJo_Challenge_UI.html"
+          aria-label="Challenges"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5H5v16h14V5h-3" />
+            <path d="M9 3h6v4H9z" />
+            <path d="m9 14 2 2 4-4" /></svg
+          ><span>Challenges</span>
+        </a>
+        <a class="nav-item" href="NaJo_System_UI.html" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.6.9l2.1-.6 2 3.5-1.5 1.6a7.5 7.5 0 0 1 0 1.8l1.5 1.6-2 3.5-2.1-.6a7.5 7.5 0 0 1-1.6.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.6-.9l-2.1.6-2-3.5 1.5-1.6a7.5 7.5 0 0 1 0-1.8L3.7 8.7l2-3.5 2.1.6a7.5 7.5 0 0 1 1.6-.9L10 2.8Z"
+            />
+            <circle cx="12" cy="11.2" r="2.5" /></svg
+          ><span>Settings</span>
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>
