@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>NaJo – Settings</title>
+
+    <style>
+      :root {
+        --bg: #fbfcf8;
+        --ink: #29382f;
+        --muted: #68766d;
+        --line: #d3ddd3;
+        --green-dark: #496653;
+        --pale: #dae9d7;
+        --button: #b6d4bb;
+        --card: white;
+        --outer: #e9eee9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: var(--outer);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .phone {
+        width: min(100%, 390px);
+        height: 780px;
+        max-height: calc(100dvh - 40px);
+        min-height: 0;
+        background: var(--bg);
+        border: 1px solid #aab5ab;
+        border-radius: 26px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 12px 32px #26352d18;
+      }
+
+      .top-space {
+        height: 10px;
+        flex-shrink: 0;
+        background: var(--pale);
+      }
+
+      header {
+        height: 62px;
+        min-height: 62px;
+        display: grid;
+        place-items: center;
+        background: var(--pale);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .app-name {
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .badges {
+        height: 62px;
+        min-height: 62px;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .label {
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .badge-list {
+        display: flex;
+        gap: 12px;
+      }
+
+      .badge {
+        width: 31px;
+        height: 31px;
+        border: 1.5px solid #91a294;
+        border-radius: 50%;
+        background: var(--pale);
+        display: grid;
+        place-items: center;
+      }
+
+      .badge svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: var(--green-dark);
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      main {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 22px 18px 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        scrollbar-width: thin;
+        scrollbar-color: #b6cbbb transparent;
+      }
+
+      h1 {
+        font-size: 23px;
+        color: var(--green-dark);
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 16px;
+        margin: 0;
+      }
+
+      .intro {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: -8px 0 0;
+      }
+
+      .card {
+        padding: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .description {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .setting-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .setting-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .setting-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .setting-description {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .switch {
+        position: relative;
+        width: 43px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .switch-track {
+        position: absolute;
+        inset: 0;
+        background: #dce3dc;
+        border: 1px solid #aab5ab;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .switch-track:before {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        left: 3px;
+        top: 3px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.2s;
+      }
+
+      .switch input:checked + .switch-track {
+        background: var(--button);
+      }
+
+      .switch input:checked + .switch-track:before {
+        transform: translateX(19px);
+      }
+
+      /* sprachefeld */
+
+      select {
+        padding: 9px 28px 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .status {
+        font-size: 12px;
+        color: var(--green-dark);
+        line-height: 1.4;
+        margin: 0;
+      }
+
+      .najo-nav {
+        height: 68px;
+        min-height: 68px;
+        flex: 0 0 68px;
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+      }
+
+      .nav-item {
+        width: 25%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 11px;
+        text-decoration: none;
+      }
+
+      .nav-item svg {
+        width: 23px;
+        height: 23px;
+        fill: none;
+        stroke: var(--green-dark);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .nav-item.active {
+        color: var(--green-dark);
+        font-weight: 600;
+      }
+
+      /* darkmode */
+
+      body.dark {
+        --bg: #202b25;
+        --ink: #e6eee7;
+        --muted: #b3c0b5;
+        --line: #45554a;
+        --green-dark: #b5d3b8;
+        --pale: #34483a;
+        --button: #526f58;
+        --card: #2b3930;
+        --outer: #172019;
+      }
+
+      body.dark .phone {
+        border-color: #526254;
+      }
+
+      body.dark .switch-track {
+        background: #46564a;
+        border-color: #687b6b;
+      }
+
+      body.dark .switch input:checked + .switch-track {
+        background: #769b7c;
+      }
+
+      body.dark select {
+        border-color: var(--line);
+      }
+
+      @media (max-width: 420px) {
+        body {
+          min-height: 100vh;
+          padding: 0;
+          display: block;
+          background: var(--bg);
+        }
+
+        .phone {
+          width: 100%;
+          height: 100vh;
+          height: 100dvh;
+          max-height: none;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="phone">
+      <div class="top-space"></div>
+
+      <header>
+        <div class="app-name">NaJo</div>
+      </header>
+
+      <!-- BADGES -->
+
+      <section class="badges">
+        <span class="label">Badges</span>
+
+        <div class="badge-list">
+          <span class="badge" title="Naturentdecker">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 4C10 4 5 8 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z" />
+              <path d="M4 21c3-6 7-9 13-13" />
+            </svg>
+          </span>
+
+          <span class="badge" title="Blütenfreund">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c-3-1-5-4-3-6 2-2 4 1 3 6Z" />
+              <path d="M12 12c1-3 4-5 6-3 2 2-1 4-6 3Z" />
+              <path d="M12 12c3 1 5 4 3 6-2 2-4-1-3-6Z" />
+              <path d="M12 12c-1 3-4 5-6 3-2-2 1-4 6-3Z" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </span>
+
+          <span class="badge" title="Sonnensammler">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"
+              />
+            </svg>
+          </span>
+        </div>
+      </section>
+
+      <!-- EINSTELLUNGEN -->
+
+      <main>
+        <h1 data-de="Einstellungen" data-en="Settings">Einstellungen</h1>
+
+        <p
+          class="intro"
+          data-de="Passe NaJo an deine persönlichen Wünsche an."
+          data-en="Customize NaJo to your personal preferences."
+        >
+          Passe NaJo an deine persönlichen Wünsche an.
+        </p>
+
+        <!-- ALLGEMEIN -->
+
+        <section class="card">
+          <h2 data-de="Allgemein" data-en="General">Allgemein</h2>
+
+          <div class="setting-row">
+            <div class="setting-text">
+              <span class="setting-title" data-de="Sprache" data-en="Language"
+                >Sprache</span
+              >
+
+              <span
+                class="setting-description"
+                data-de="Sprache der App auswählen"
+                data-en="Choose the app language"
+              >
+                Sprache der App auswählen
+              </span>
+            </div>
+
+            <select id="language" aria-label="Sprache auswählen">
+              <option value="de">Deutsch</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- ERSCHEINUNGSBILD -->
+
+        <section class="card">
+          <h2 data-de="Erscheinungsbild" data-en="Appearance">
+            Erscheinungsbild
+          </h2>
+
+          <div class="setting-row">
+            <div class="setting-text">
+              <span class="setting-title" data-de="Darkmode" data-en="Dark mode"
+                >Darkmode</span
+              >
+
+              <span
+                class="setting-description"
+                data-de="Dunkles Design für die App verwenden"
+                data-en="Use a dark theme for the app"
+              >
+                Dunkles Design für die App verwenden
+              </span>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="darkMode" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- BENACHRICHTIGUNGEN -->
+
+        <section class="card">
+          <h2 data-de="Benachrichtigungen" data-en="Notifications">
+            Benachrichtigungen
+          </h2>
+
+          <div class="setting-row">
+            <div class="setting-text">
+              <span
+                class="setting-title"
+                data-de="Erinnerungen"
+                data-en="Reminders"
+                >Erinnerungen</span
+              >
+
+              <span
+                class="setting-description"
+                data-de="Benachrichtigungen von NaJo erlauben"
+                data-en="Allow notifications from NaJo"
+              >
+                Benachrichtigungen von NaJo erlauben
+              </span>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifications" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <p class="status" id="notificationStatus" aria-live="polite"></p>
+        </section>
+
+        <!-- DATEN UND PRIVATSPHÄRE -->
+
+        <section class="card">
+          <h2 data-de="Daten und Privatsphäre" data-en="Data and Privacy">
+            Daten und Privatsphäre
+          </h2>
+
+          <p
+            class="description"
+            data-de="Deine Journal-Einträge werden lokal in deinem Browser gespeichert. Sie werden nicht automatisch an einen Server übertragen."
+            data-en="Your journal entries are stored locally in your browser. They are not automatically transferred to a server."
+          >
+            Deine Journal-Einträge werden lokal in deinem Browser gespeichert.
+            Sie werden nicht automatisch an einen Server übertragen.
+          </p>
+
+          <div class="setting-row">
+            <span
+              class="setting-description"
+              data-de="Speicherart"
+              data-en="Storage type"
+              >Speicherart</span
+            >
+            <strong data-de="Lokale Datenbank" data-en="Local database"
+              >Lokale Datenbank</strong
+            >
+          </div>
+        </section>
+
+        <!-- ÜBER DIE APP -->
+
+        <section class="card">
+          <h2 data-de="Über NaJo" data-en="About NaJo">Über NaJo</h2>
+
+          <p
+            class="description"
+            data-de="NaJo ist dein digitales Natur-Journal. Entdecke die Natur, dokumentiere deine Beobachtungen und sammle kreative Erfahrungen."
+            data-en="NaJo is your digital nature journal. Discover nature, document your observations and collect creative experiences."
+          >
+            NaJo ist dein digitales Natur-Journal. Entdecke die Natur,
+            dokumentiere deine Beobachtungen und sammle kreative Erfahrungen.
+          </p>
+
+          <div class="setting-row">
+            <span
+              class="setting-description"
+              data-de="Version"
+              data-en="Version"
+              >Version</span
+            >
+            <strong>1.0</strong>
+          </div>
+        </section>
+      </main>
+
+      <!-- NAVIGATION -->
+
+      <footer class="najo-nav">
+        <a class="nav-item" href="NaJo_Start_UI.html" aria-label="Home">
+          <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" />
+          </svg>
+          <span data-de="Home" data-en="Home">Home</span>
+        </a>
+
+        <a class="nav-item" href="NaJo_Galerie_UI.html" aria-label="Galerie">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span data-de="Galerie" data-en="Gallery">Galerie</span>
+        </a>
+
+        <a
+          class="nav-item"
+          href="NaJo_Challenge_UI.html"
+          aria-label="Challenges"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5H5v16h14V5h-3" />
+            <path d="M9 3h6v4H9z" />
+            <path d="m9 14 2 2 4-4" />
+          </svg>
+          <span data-de="Challenges" data-en="Challenges">Challenges</span>
+        </a>
+
+        <a class="nav-item active" href="system.html" aria-label="Settings">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.6.9l2.1-.6 2 3.5-1.5 1.6a7.5 7.5 0 0 1 0 1.8l1.5 1.6-2 3.5-2.1-.6a7.5 7.5 0 0 1-1.6.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.6-.9l-2.1.6-2-3.5 1.5-1.6a7.5 7.5 0 0 1 0-1.8L3.7 8.7l2-3.5 2.1.6a7.5 7.5 0 0 1 1.6-.9L10 2.8Z"
+            />
+            <circle cx="12" cy="11.2" r="2.5" />
+          </svg>
+          <span data-de="Settings" data-en="Settings">Settings</span>
+        </a>
+      </footer>
+    </div>
+
+    <script>
+      const darkMode = document.getElementById("darkMode");
+      const notifications = document.getElementById("notifications");
+      const language = document.getElementById("language");
+
+      //gespecherte einstellungen pbernehmen
+
+      darkMode.checked = localStorage.getItem("najo_dark") === "true";
+
+      language.value = localStorage.getItem("najo_language") || "de";
+
+      function applyDarkMode() {
+        document.body.classList.toggle("dark", darkMode.checked);
+        localStorage.setItem("najo_dark", darkMode.checked);
+      }
+
+      applyDarkMode();
+
+      darkMode.addEventListener("change", applyDarkMode);
+
+      // languagfe
+
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll("[data-de]").forEach((element) => {
+          element.textContent = element.dataset[lang];
+        });
+
+        localStorage.setItem("najo_language", lang);
+      }
+
+      applyLanguage(language.value);
+
+      language.addEventListener("change", () => {
+        applyLanguage(language.value);
+      });
+
+      // benachrichtungenn
+
+      const notificationStatus = document.getElementById("notificationStatus");
+
+      const notificationSupported = "Notification" in window;
+
+      notifications.checked =
+        localStorage.getItem("najo_notifications") === "true";
+
+      if (!notificationSupported) {
+        notifications.disabled = true;
+        notificationStatus.textContent =
+          "Benachrichtigungen werden von diesem Browser nicht unterstützt.";
+      }
+
+      notifications.addEventListener("change", async () => {
+        if (!notifications.checked) {
+          localStorage.setItem("najo_notifications", "false");
+          notificationStatus.textContent = "Benachrichtigungen deaktiviert.";
+          return;
+        }
+
+        if (!notificationSupported) {
+          notifications.checked = false;
+          return;
+        }
+
+        if (Notification.permission === "granted") {
+          localStorage.setItem("najo_notifications", "true");
+          notificationStatus.textContent = "Benachrichtigungen erlaubt.";
+          return;
+        }
+
+        if (Notification.permission === "denied") {
+          notifications.checked = false;
+          notificationStatus.textContent =
+            "Bitte erlaube Benachrichtigungen in deinen Browser-Einstellungen.";
+          return;
+        }
+
+        try {
+          const permission = await Notification.requestPermission();
+
+          if (permission === "granted") {
+            localStorage.setItem("najo_notifications", "true");
+            notificationStatus.textContent =
+              "Benachrichtigungen erfolgreich erlaubt.";
+          } else {
+            notifications.checked = false;
+            localStorage.setItem("najo_notifications", "false");
+            notificationStatus.textContent =
+              "Benachrichtigungen wurden nicht erlaubt.";
+          }
+        } catch (error) {
+          notifications.checked = false;
+          notificationStatus.textContent =
+            "Berechtigung konnte nicht angefragt werden.";
+        }
+      });
+    </script>
+  </body>
+</html>

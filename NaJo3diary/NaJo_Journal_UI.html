@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <link rel="stylesheet" href="map.css" />
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+      name="viewport"
+    />
+    <title>NaJo &ndash; Journal</title>
+
+    <link href="style.css" rel="stylesheet" />
+    <link href="map.css" rel="stylesheet" />
+    <script src="loading/NaJo_Loading.js" defer></script>
+    <script src="NaJo_Badges.js" defer></script>
+    <script src="NaJo_Badges_UI.js" defer></script>
+  </head>
+  <body data-page="journal">
+    <div class="phone">
+      <div class="top-space"></div>
+      <header>
+        <div class="app-name">NaJo</div>
+      </header>
+
+      <div id="najoBadges"></div>
+
+      <main id="screenContent" class="screen-content">
+        <h1>Dein Journal</h1>
+        <p class="intro">
+          Halte deine Zeichnung fest und sammle deine Naturentdeckungen.
+        </p>
+        <section class="card">
+          <div>
+            <h2>Dein Standort</h2>
+            <label>Wo hast du gezeichnet?</label>
+          </div>
+          <section
+            class="najo-map-section"
+            aria-label="Standort auf der Karte auswählen"
+          >
+            <h2 class="najo-map-title">Botanischer Garten Ulm</h2>
+            <p class="najo-map-help">
+              Wähle eine Blume auf der Karte aus, um deinen Zeichenort
+              festzulegen.
+            </p>
+            <div class="najo-map" id="najoMap">
+              <svg
+                viewBox="0 0 600 340"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="outline"
+                  d="M92 25 L170 12 L220 42 L285 32 L335 75 L420 80 L505 100 L550 150 L535 205 L570 245 L520 285 L430 278 L365 325 L275 300 L230 260 L160 245 L105 195 L65 125 Z"
+                />
+                <path
+                  class="path"
+                  d="M115 35 C95 85 120 115 175 130 S250 115 300 145 S400 165 490 145"
+                />
+                <path
+                  class="path"
+                  d="M175 130 C190 180 230 195 280 205 S360 215 390 270"
+                />
+                <path
+                  class="path"
+                  d="M300 145 C315 105 370 95 420 110 S495 150 520 205"
+                />
+                <path class="path" d="M280 205 C250 245 215 265 165 235" />
+                <path
+                  class="pond"
+                  d="M340 170 C360 155 390 160 398 178 C405 198 380 210 360 204 C342 199 330 185 340 170Z"
+                />
+              </svg>
+              <button
+                class="map-pin"
+                style="--x: 25%; --y: 37%"
+                data-location="Apothekergarten"
+                type="button"
+                aria-label="Apothekergarten auswählen"
+              >
+                ✿
+              </button>
+              <button
+                class="map-pin"
+                style="--x: 37%; --y: 18%"
+                data-location="Anzuchtbereich"
+                type="button"
+                aria-label="Anzuchtbereich auswählen"
+              >
+                ✿
+              </button>
+              <button
+                class="map-pin"
+                style="--x: 62%; --y: 53%"
+                data-location="Teich"
+                type="button"
+                aria-label="Teich auswählen"
+              >
+                ✿
+              </button>
+              <button
+                class="map-pin"
+                style="--x: 75%; --y: 70%"
+                data-location="Rosarium"
+                type="button"
+                aria-label="Rosarium auswählen"
+              >
+                ✿
+              </button>
+              <button
+                class="map-pin"
+                style="--x: 82%; --y: 81%"
+                data-location="Bauerngarten"
+                type="button"
+                aria-label="Bauerngarten auswählen"
+              >
+                ✿
+              </button>
+              <button
+                class="map-pin"
+                style="--x: 49%; --y: 72%"
+                data-location="Blumenwiese"
+                type="button"
+                aria-label="Blumenwiese auswählen"
+              >
+                ✿
+              </button>
+            </div>
+            <p class="najo-map-selection" id="mapSelection" aria-live="polite">
+              Noch kein Standort ausgewählt.
+            </p>
+          </section>
+          <input id="location" type="hidden" value="" />
+          <div>
+            <label for="challenge">Challenge / Aufgabe (optional)</label>
+            <input
+              id="challenge"
+              placeholder="z. B. Formen der Natur"
+              type="text"
+            />
+          </div>
+        </section>
+        <section class="card">
+          <div>
+            <h2>Deine Zeichnung</h2>
+            <p class="hint">
+              W&auml;hle ein Foto aus oder nimm direkt mit deiner Kamera ein
+              Bild auf.
+            </p>
+          </div>
+          <div class="upload">
+            <input
+              accept="image/*"
+              capture="environment"
+              id="photo"
+              type="file"
+            />
+            <label for="photo">＋ Foto aufnehmen oder hochladen</label>
+          </div>
+          <img alt="Vorschau deiner Zeichnung" class="preview" id="preview" />
+          <p class="hint">
+            Dein Foto wird erst gespeichert, wenn du auf &bdquo;In Galerie
+            speichern&ldquo; klickst.
+          </p>
+          <button id="save">In Galerie speichern</button>
+          <p aria-live="polite" class="status" id="status"></p>
+        </section>
+      </main>
+      <footer class="najo-nav">
+        <a aria-label="Home" class="nav-item" href="NaJo_Start_UI.html">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"></path></svg
+          ><span>Home</span>
+        </a>
+        <a aria-label="Galerie" class="nav-item" href="NaJo_Galerie_UI.html">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <rect height="18" rx="3" width="18" x="3" y="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 21"></path></svg
+          ><span>Galerie</span>
+        </a>
+        <a
+          aria-label="Challenges"
+          class="nav-item"
+          href="NaJo_Challenge_UI.html"
+        >
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path d="M8 5H5v16h14V5h-3"></path>
+            <path d="M9 3h6v4H9z"></path>
+            <path d="m9 14 2 2 4-4"></path></svg
+          ><span>Challenges</span>
+        </a>
+        <a aria-label="Settings" class="nav-item" href="NaJo_System_UI.html">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path
+              d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.6.9l2.1-.6 2 3.5-1.5 1.6a7.5 7.5 0 0 1 0 1.8l1.5 1.6-2 3.5-2.1-.6a7.5 7.5 0 0 1-1.6.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.6-.9l-2.1.6-2-3.5 1.5-1.6a7.5 7.5 0 0 1 0-1.8L3.7 8.7l2-3.5 2.1.6a7.5 7.5 0 0 1 1.6-.9L10 2.8Z"
+            ></path>
+            <circle cx="12" cy="11.2" r="2.5"></circle></svg
+          ><span>Settings</span>
+        </a>
+      </footer>
+    </div>
+    <script>
+      const DB_NAME = "NaJoDatabase";
+      const STORE = "entries";
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE)) {
+              db.createObjectStore(STORE, {
+                keyPath: "id",
+                autoIncrement: true,
+              });
+            }
+          };
+
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      const photoInput = document.getElementById("photo");
+      const preview = document.getElementById("preview");
+      const status = document.getElementById("status");
+
+      let selectedBlob = null;
+      let previewUrl = null;
+
+      photoInput.addEventListener("change", () => {
+        const file = photoInput.files[0];
+        if (!file) return;
+
+        selectedBlob = file;
+
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        preview.style.display = "block";
+
+        status.textContent = "Foto ausgewählt. Du kannst es jetzt speichern.";
+      });
+
+      document.getElementById("save").addEventListener("click", async () => {
+        if (!selectedBlob) {
+          status.textContent = "Bitte wähle zuerst ein Foto aus.";
+          return;
+        }
+
+        try {
+          const db = await openDB();
+
+          const entry = {
+            photo: selectedBlob,
+            location: document.getElementById("location").value,
+            challenge: document.getElementById("challenge").value.trim(),
+            date: new Date().toISOString(),
+            plant: "",
+          };
+
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, "readwrite");
+            tx.objectStore(STORE).add(entry);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+
+          db.close();
+
+          status.textContent =
+            "Gespeichert! Dein Foto ist jetzt in deiner Galerie.";
+
+          selectedBlob = null;
+          photoInput.value = "";
+          preview.style.display = "none";
+          preview.removeAttribute("src");
+
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+        } catch (e) {
+          status.textContent =
+            "Speichern leider nicht möglich. Bitte versuche es erneut.";
+          console.error(e);
+        }
+      });
+    </script>
+
+    <script>
+      (() => {
+        const pins = [...document.querySelectorAll("#najoMap .map-pin")],
+          label = document.getElementById("mapSelection"),
+          locationInput = document.getElementById("location");
+        function choose(pin) {
+          pins.forEach((p) => p.classList.toggle("is-selected", p === pin));
+          locationInput.value = pin.dataset.location;
+          label.textContent = "Dein Standort: " + pin.dataset.location;
+        }
+        pins.forEach((pin) => pin.addEventListener("click", () => choose(pin)));
+        document.getElementById("save").addEventListener(
+          "click",
+          (event) => {
+            if (!locationInput.value) {
+              event.stopImmediatePropagation();
+              label.textContent =
+                "Bitte wähle zuerst einen Standort auf der Karte.";
+              label.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          },
+          true,
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>NaJo – Start</title>
+
+    <style>
+      :root {
+        --bg: #fbfcf8;
+        --ink: #29382f;
+        --muted: #68766d;
+        --line: #d3ddd3;
+        --green-dark: #496653;
+        --pale: #eef4ee;
+        --button: #b6d4bb;
+        --pastell: #dae9d7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: #e9eee9;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      /* APP */
+
+      .phone {
+        width: min(100%, 390px);
+        min-height: 780px;
+        background: var(--bg);
+        border: 1px solid #aab5ab;
+        border-radius: 26px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        box-shadow: 0 12px 32px #26352d18;
+      }
+
+      /* FREIRAUM OBEN */
+
+      .top-space {
+        height: max(10px, env(safe-area-inset-top));
+        flex-shrink: 0;
+        background: var(--pastell);
+      }
+
+      /* HEADER */
+
+      header {
+        height: 62px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--pastell);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .app-name {
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      /* BADGES */
+
+      .badges {
+        min-height: 62px;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .label {
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .badge-list {
+        display: flex;
+        gap: 12px;
+      }
+
+      .badge {
+        width: 31px;
+        height: 31px;
+        border: 1.5px solid #91a294;
+        border-radius: 50%;
+        background: var(--pastell);
+        display: grid;
+        place-items: center;
+      }
+
+      .badge svg {
+        width: 19px;
+        height: 19px;
+        stroke: var(--green-dark);
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* MAIN */
+
+      main {
+        flex: 1;
+        padding: 23px 18px 25px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .page-title {
+        font-size: 23px;
+        font-weight: 700;
+        margin: 0;
+        color: var(--green-dark);
+      }
+
+      .intro {
+        margin: 0;
+        padding-top: 9px;
+        padding-bottom: 18px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      /* BOTANISCHER GARTEN BILD */
+
+      .garden-picture {
+        margin: 0 0 23px;
+        width: 100%;
+      }
+
+      .garden-picture img {
+        display: block;
+        width: 100%;
+        height: 155px;
+        object-fit: cover;
+        object-position: center 48%;
+        border-radius: 10px;
+      }
+
+      /* JOURNAL START CARD */
+
+      .start-card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .start-card h2 {
+        font-size: 19px;
+        margin: 0;
+        color: var(--ink);
+      }
+
+      .start-description {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .start-button {
+        width: 100%;
+        border: 1px solid #a9c5ad;
+        border-radius: 25px;
+        background: var(--button);
+        color: var(--green-dark);
+        font-size: 15px;
+        font-weight: 600;
+        padding: 12px;
+        cursor: pointer;
+        transition: transform 0.12s ease;
+      }
+
+      .start-button:hover {
+        background: var(--pastell);
+      }
+
+      .start-button:active {
+        transform: scale(0.97);
+      }
+
+      /* AUFGABENBEREICH */
+
+      .task-card {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 18px;
+        background: var(--pale);
+        border: 1px solid #cbd9ca;
+        border-radius: 13px;
+        padding: 17px 16px;
+      }
+
+      .task-card.visible {
+        display: flex;
+      }
+
+      .task-heading {
+        margin: 0;
+        font-size: 17px;
+        color: var(--green-dark);
+      }
+
+      .task-intro {
+        margin: -8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .task-part {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .task-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .task-value {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 11px 12px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--green-dark);
+      }
+
+      .location-value {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .location-value svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        stroke: var(--green-dark);
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .task-hint {
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .new-task-button {
+        align-self: center;
+        border: 0;
+        background: transparent;
+        color: var(--green-dark);
+        text-decoration: underline;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .new-task-button:active {
+        transform: scale(0.96);
+      }
+
+      /* UNTERE NAVIGATION */
+
+      footer {
+        padding: 12px 12px calc(17px + env(safe-area-inset-bottom));
+        background: white;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11px;
+        cursor: pointer;
+        padding: 4px 8px;
+        text-decoration: none;
+        transition: transform 0.12s ease;
+      }
+
+      .nav-item svg {
+        width: 23px;
+        height: 23px;
+        stroke: var(--green-dark);
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .nav-item:hover {
+        color: var(--muted);
+        background: transparent;
+      }
+
+      .nav-item:active {
+        transform: scale(0.9);
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-height: 820px) {
+        .phone {
+          min-height: 700px;
+        }
+
+        main {
+          padding-top: 17px;
+        }
+
+        .garden-picture img {
+          height: 140px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        body {
+          padding: 0;
+        }
+
+        .phone {
+          width: 100%;
+          min-height: 100vh;
+          border-radius: 0;
+          border: 0;
+          box-shadow: none;
+        }
+
+        main {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+      }
+
+      /* ===== NaJo: einheitliches Grunddesign auf allen Seiten ===== */
+      html {
+        min-height: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: #e9eee9;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .phone,
+      .app {
+        width: min(100%, 390px);
+        min-height: 780px;
+        margin: 0 auto;
+        background: var(--bg);
+        border: 1px solid #aab5ab;
+        border-radius: 26px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        box-shadow: 0 12px 32px #26352d18;
+      }
+      .top-space {
+        height: max(10px, env(safe-area-inset-top));
+        min-height: 10px;
+        flex: 0 0 max(10px, env(safe-area-inset-top));
+        background: var(--pastell);
+      }
+      header {
+        height: 62px;
+        min-height: 62px;
+        flex: 0 0 62px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--pastell);
+        border-bottom: 1px solid var(--line);
+      }
+      .app-name,
+      .logo {
+        margin: 0;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 17px;
+        line-height: 1;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      .badges,
+      .badges-section {
+        min-height: 62px;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .label,
+      .badges-heading {
+        margin: 0;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 1.2;
+        font-weight: 600;
+      }
+      .badge-list,
+      .badges {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+      .badge {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        min-height: 31px;
+        border: 1.5px solid #91a294;
+        border-radius: 50%;
+        background: var(--pastell);
+        display: grid;
+        place-items: center;
+      }
+      .badge svg,
+      .badge-icon {
+        width: 19px;
+        height: 19px;
+        padding: 0;
+        stroke: var(--green-dark);
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .badge-icon {
+        box-sizing: border-box;
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        min-height: 31px;
+        padding: 5px;
+        border: 1.5px solid #91a294;
+        border-radius: 50%;
+        background: var(--pastell);
+      }
+      main {
+        flex: 1 0 auto;
+      }
+      footer,
+      nav {
+        width: 100%;
+        height: 68px;
+        min-height: 68px;
+        flex: 0 0 68px;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: #fff;
+        border-top: 1px solid var(--line);
+      }
+      .nav-item {
+        width: 25%;
+        min-width: 0;
+        height: 100%;
+        flex: 0 0 25%;
+        box-sizing: border-box;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--muted);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        line-height: 1.1;
+        font-weight: 400;
+        text-align: center;
+        text-decoration: none;
+      }
+      .nav-item svg {
+        display: block;
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+        fill: none;
+        stroke: var(--green-dark);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .nav-item.active {
+        color: var(--green-dark);
+        font-weight: 600;
+      }
+      .nav-item:active,
+      .nav-item:active svg {
+        transform: scale(0.9);
+      }
+      @media (max-width: 420px) {
+        body {
+          min-height: 100vh;
+          padding: 0;
+          display: block;
+          background: var(--bg);
+        }
+        .phone,
+        .app {
+          width: 100%;
+          min-height: 100vh;
+          margin: 0;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+
+      /* Gemeinsame NaJo-Elemente: auf allen Seiten identisch */
+      header .app-name,
+      header .logo {
+        color: #68766d !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 19px !important;
+        line-height: 1 !important;
+        font-weight: 600 !important;
+        letter-spacing: 0 !important;
+      }
+      section.badges {
+        min-height: 62px !important;
+        padding: 10px 18px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        background: #fff !important;
+        border-bottom: 1px solid var(--line) !important;
+      }
+      section.badges > .label {
+        flex: 0 0 auto !important;
+      }
+      section.badges .badge-list {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 12px !important;
+        margin-left: auto !important;
+      }
+      section.badges .badge {
+        width: 31px !important;
+        height: 31px !important;
+        min-width: 31px !important;
+        min-height: 31px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        display: grid !important;
+        place-items: center !important;
+        border: 1.5px solid #91a294 !important;
+        border-radius: 50% !important;
+        background: var(--pastell) !important;
+      }
+      section.badges .badge svg {
+        display: block !important;
+        width: 19px !important;
+        height: 19px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        fill: none !important;
+        stroke: var(--green-dark) !important;
+        stroke-width: 1.5 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+      }
+      .nav-item svg {
+        width: 23px !important;
+        height: 23px !important;
+        flex: 0 0 23px !important;
+      }
+
+      /* Einheitliche NaJo-Navigation: immer vier gleich große Bereiche */
+      .najo-nav,
+      footer.najo-nav {
+        width: 100%;
+        height: 68px;
+        min-height: 68px;
+        flex: 0 0 68px;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: #fff;
+        border-top: 1px solid var(--line);
+      }
+      .najo-nav .nav-item {
+        width: 25%;
+        min-width: 0;
+        height: 100%;
+        flex: 0 0 25%;
+        box-sizing: border-box;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--muted);
+        font:
+          11px Arial,
+          Helvetica,
+          sans-serif;
+        text-decoration: none;
+        text-align: center;
+        background: transparent;
+      }
+      .najo-nav .nav-item svg {
+        display: block;
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+        fill: none;
+        stroke: var(--green-dark);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .najo-nav .nav-item:active {
+        transform: scale(0.94);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="phone">
+      <div class="top-space"></div>
+
+      <!-- HEADER -->
+
+      <header>
+        <div class="app-name">NaJo</div>
+      </header>
+
+      <!-- BADGES -->
+
+      <section class="badges">
+        <span class="label">Badges</span>
+
+        <div class="badge-list">
+          <!-- BLATT -->
+
+          <span class="badge" title="Naturentdecker">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 4C10 4 5 8 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z" />
+              <path d="M4 21c3-6 7-9 13-13" />
+            </svg>
+          </span>
+
+          <!-- BLÜTE -->
+
+          <span class="badge" title="Blütenfreund">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c-3-1-5-4-3-6 2-2 4 1 3 6Z" />
+              <path d="M12 12c1-3 4-5 6-3 2 2-1 4-6 3Z" />
+              <path d="M12 12c3 1 5 4 3 6-2 2-4-1-3-6Z" />
+              <path d="M12 12c-1 3-4 5-6 3-2-2 1-4 6-3Z" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </span>
+
+          <!-- SONNE -->
+
+          <span class="badge" title="Sonnensammler">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"
+              />
+            </svg>
+          </span>
+        </div>
+      </section>
+
+      <!-- MAIN / START UI -->
+
+      <main>
+        <h1 class="page-title">Nature Journaling</h1>
+
+        <p class="intro">
+          Entdecke die Natur, lass dich inspirieren und halte deine
+          Beobachtungen in deinem eigenen Journal fest.
+        </p>
+
+        <!-- DEIN FOTO AUS DEM BOTANISCHEN GARTEN ULM -->
+
+        <figure class="garden-picture">
+          <img
+            src="BoTaZehra.jpg"
+            alt="Naturbereich mit Farnen, Felsen und Bäumen im Botanischen Garten Ulm"
+          />
+        </figure>
+
+        <!-- JOURNAL START CARD -->
+
+        <section class="start-card">
+          <h2>Deine nächste Entdeckung</h2>
+
+          <p class="start-description">
+            Starte eine neue Zeichenrunde und erhalte zwei kreative Impulse
+            sowie einen Ort im Botanischen Garten Ulm.
+          </p>
+
+          <button class="start-button" id="startButton" type="button">
+            Journal starten
+          </button>
+        </section>
+
+        <!-- GENERIERTE AUFGABE -->
+
+        <section class="task-card" id="taskCard">
+          <h2 class="task-heading">Deine Journal-Aufgabe</h2>
+
+          <p class="task-intro">
+            Begib dich zum vorgeschlagenen Ort und entdecke deine Umgebung mit
+            neuen Augen.
+          </p>
+
+          <div class="task-part">
+            <span class="task-label">Dein erster Begriff</span>
+            <div class="task-value" id="termOne">Farben</div>
+          </div>
+
+          <div class="task-part">
+            <span class="task-label">Dein zweiter Begriff</span>
+            <div class="task-value" id="termTwo">Formen</div>
+          </div>
+
+          <div class="task-part">
+            <span class="task-label">Dein Ort</span>
+
+            <div class="task-value location-value">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+
+              <span id="location">Rosarium</span>
+            </div>
+          </div>
+
+          <p class="task-hint">
+            Beobachte deine Umgebung und zeichne etwas, das zu deinen beiden
+            Impulsen passt. Es geht nicht um Perfektion, sondern ums Entdecken.
+          </p>
+
+          <button class="new-task-button" id="newTaskButton" type="button">
+            Neue Aufgabe generieren
+          </button>
+        </section>
+      </main>
+
+      <!-- UNTERE NAVIGATION -->
+
+      <footer class="najo-nav">
+        <a class="nav-item" href="NaJo_Start_UI.html" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" /></svg
+          ><span>Home</span>
+        </a>
+        <a class="nav-item" href="NaJo_Galerie_UI.html" aria-label="Galerie">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" /></svg
+          ><span>Galerie</span>
+        </a>
+        <a
+          class="nav-item"
+          href="NaJo_Challenge_UI.html"
+          aria-label="Challenges"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5H5v16h14V5h-3" />
+            <path d="M9 3h6v4H9z" />
+            <path d="m9 14 2 2 4-4" /></svg
+          ><span>Challenges</span>
+        </a>
+        <a class="nav-item" href="NaJo_System_UI.html" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.6.9l2.1-.6 2 3.5-1.5 1.6a7.5 7.5 0 0 1 0 1.8l1.5 1.6-2 3.5-2.1-.6a7.5 7.5 0 0 1-1.6.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.6-.9l-2.1.6-2-3.5 1.5-1.6a7.5 7.5 0 0 1 0-1.8L3.7 8.7l2-3.5 2.1.6a7.5 7.5 0 0 1 1.6-.9L10 2.8Z"
+            />
+            <circle cx="12" cy="11.2" r="2.5" /></svg
+          ><span>Settings</span>
+        </a>
+      </footer>
+    </div>
+
+    <!-- JAVASCRIPT: ZUFÄLLIGE JOURNAL-AUFGABEN -->
+
+    <script>
+      const terms = [
+        "Farben",
+        "Formen",
+        "Strukturen",
+        "Muster",
+        "Licht und Schatten",
+        "Kontraste",
+        "Details",
+        "Bewegung",
+        "Symmetrie",
+        "Texturen",
+        "Größen und Proportionen",
+        "Linien",
+      ];
+
+      const locations = [
+        "Apothekergarten",
+        "Anzuchtbereich",
+        "Teich",
+        "Rosarium",
+        "Bauerngarten",
+        "Blumenwiese",
+      ];
+
+      const taskCard = document.getElementById("taskCard");
+      const startButton = document.getElementById("startButton");
+      const newTaskButton = document.getElementById("newTaskButton");
+
+      function getRandomItem(array) {
+        return array[Math.floor(Math.random() * array.length)];
+      }
+
+      function generateTask() {
+        let firstTerm = getRandomItem(terms);
+        let secondTerm = getRandomItem(terms);
+
+        while (secondTerm === firstTerm) {
+          secondTerm = getRandomItem(terms);
+        }
+
+        const location = getRandomItem(locations);
+
+        document.getElementById("termOne").textContent = firstTerm;
+        document.getElementById("termTwo").textContent = secondTerm;
+        document.getElementById("location").textContent = location;
+
+        taskCard.classList.add("visible");
+      }
+
+      startButton.addEventListener("click", generateTask);
+      newTaskButton.addEventListener("click", generateTask);
+    </script>
+  </body>
+</html>

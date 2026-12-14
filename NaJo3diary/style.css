@@ -1,0 +1,3325 @@
+:root {
+    --color-surface-page: #fbfcf8;
+    --color-surface-card: #ffffff;
+    --color-surface-soft: #eef4ee;
+    --color-surface-brand: #dae9d7;
+    --color-surface-button: #b6d4bb;
+    --color-surface-outside: #e9eee9;
+    --color-text-primary: #29382f;
+    --color-text-muted: #68766d;
+    --color-text-accent: #496653;
+    --color-border: #d3ddd3;
+    --bg: var(--color-surface-page);
+    --ink: var(--color-text-primary);
+    --muted: var(--color-text-muted);
+    --line: var(--color-border);
+    --green-dark: var(--color-text-accent);
+    --pale: var(--color-surface-soft);
+    --button: var(--color-surface-button);
+    --pastell: var(--color-surface-brand);
+    --outer: var(--color-surface-outside);
+}
+
+body[data-page="start"] *,
+body[data-page="challenge"] *,
+body[data-page="season"] *,
+body[data-page="monthly"] *,
+body[data-page="journal"] *,
+body[data-page="gallery"] * {
+    box-sizing: border-box;
+}
+
+body[data-page="start"],
+body[data-page="start"],
+body[data-page="challenge"],
+body[data-page="season"],
+body[data-page="monthly"],
+body[data-page="journal"],
+body[data-page="journal"],
+body[data-page="gallery"],
+body[data-page="gallery"] {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #e9eee9;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body[data-page="start"] .phone {
+    width: min(100%, 390px);
+    min-height: 780px;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="start"] .top-space,
+body[data-page="journal"] .top-space,
+body[data-page="gallery"] .top-space {
+    height: max(10px, env(safe-area-inset-top));
+    flex-shrink: 0;
+    background: var(--pastell);
+}
+
+body[data-page="start"] header,
+body[data-page="journal"] header,
+body[data-page="gallery"] header {
+    height: 62px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pastell);
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="start"] .app-name,
+body[data-page="journal"] .app-name,
+body[data-page="gallery"] .app-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+body[data-page="start"] .badges,
+body[data-page="journal"] .badges,
+body[data-page="gallery"] .badges {
+    min-height: 62px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="start"] .label,
+body[data-page="journal"] .label,
+body[data-page="gallery"] .label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+body[data-page="start"] .badge-list,
+body[data-page="journal"] .badge-list,
+body[data-page="gallery"] .badge-list {
+    display: flex;
+    gap: 12px;
+}
+
+body[data-page="start"] .badge,
+body[data-page="journal"] .badge,
+body[data-page="gallery"] .badge {
+    width: 31px;
+    height: 31px;
+    border: 1.5px solid #91a294;
+    border-radius: 50%;
+    background: var(--pastell);
+    display: grid;
+    place-items: center;
+}
+
+body[data-page="start"] .badge svg,
+body[data-page="journal"] .badge svg,
+body[data-page="gallery"] .badge svg {
+    width: 19px;
+    height: 19px;
+    stroke: var(--green-dark);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* STARTSEITE – Hauptinhalt, Überschriften, Bild und Startkarte. */
+body[data-page="start"] main {
+    flex: 1;
+    padding: 23px 18px 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+body[data-page="start"] .page-title {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--green-dark);
+}
+
+body[data-page="start"] .intro {
+    margin: 0;
+    padding-top: 9px;
+    padding-bottom: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+body[data-page="start"] .garden-picture {
+    margin: 0 0 23px;
+    width: 100%;
+}
+
+body[data-page="start"] .garden-picture img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    object-position: center 48%;
+    border-radius: 10px;
+}
+
+body[data-page="start"] .start-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+body[data-page="start"] .start-card h2 {
+    font-size: 19px;
+    margin: 0;
+    color: var(--ink);
+}
+
+body[data-page="start"] .start-description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+body[data-page="start"] .start-button {
+    width: 100%;
+    border: 1px solid #a9c5ad;
+    border-radius: 25px;
+    background: var(--button);
+    color: var(--green-dark);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+body[data-page="start"] .start-button:hover {
+    background: var(--pastell);
+}
+
+body[data-page="start"] .start-button:active {
+    transform: scale(0.97);
+}
+
+body[data-page="start"] .task-card {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 18px;
+    background: var(--pale);
+    border: 1px solid #cbd9ca;
+    border-radius: 13px;
+    padding: 17px 16px;
+}
+
+body[data-page="start"] .task-card.visible {
+    display: flex;
+}
+
+body[data-page="start"] .task-heading {
+    margin: 0;
+    font-size: 17px;
+    color: var(--green-dark);
+}
+
+body[data-page="start"] .task-intro {
+    margin: -8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+body[data-page="start"] .task-part {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+body[data-page="start"] .task-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body[data-page="start"] .task-value {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--green-dark);
+}
+
+body[data-page="start"] .location-value {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+body[data-page="start"] .location-value svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    stroke: var(--green-dark);
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="start"] .task-hint {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+}
+
+body[data-page="start"] .new-task-button {
+    align-self: center;
+    border: 0;
+    background: transparent;
+    color: var(--green-dark);
+    text-decoration: underline;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+body[data-page="start"] .new-task-button:active {
+    transform: scale(0.96);
+}
+
+body[data-page="start"] footer,
+body[data-page="journal"] footer,
+body[data-page="gallery"] footer {
+    padding: 12px 12px calc(17px + env(safe-area-inset-bottom));
+    background: white;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+body[data-page="start"] .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 4px 8px;
+    text-decoration: none;
+    transition: transform 0.12s ease;
+}
+
+body[data-page="start"] .nav-item svg,
+body[data-page="journal"] .nav-item svg,
+body[data-page="gallery"] .nav-item svg {
+    width: 23px;
+    height: 23px;
+    stroke: var(--green-dark);
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="start"] .nav-item:hover {
+    color: var(--muted);
+    background: transparent;
+}
+
+body[data-page="start"] .nav-item:active,
+body[data-page="journal"] .nav-item:active,
+body[data-page="gallery"] .nav-item:active {
+    transform: scale(0.9);
+}
+
+@media  (max-height: 820px) {
+
+    body[data-page="start"] .phone {
+        min-height: 700px;
+    }
+
+    body[data-page="start"] main {
+        padding-top: 17px;
+    }
+
+    body[data-page="start"] .garden-picture img {
+        height: 140px;
+    }
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="start"] {
+        padding: 0;
+    }
+
+    body[data-page="start"] .phone {
+        width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+    }
+
+    body[data-page="start"] main {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+html:has(body[data-page="start"]) {
+    min-height: 100%;
+}
+
+body[data-page="start"] .phone,
+body[data-page="start"] .app {
+    width: min(100%, 390px);
+    min-height: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="start"] .top-space,
+body[data-page="challenge"] .top-space,
+body[data-page="season"] .top-space,
+body[data-page="monthly"] .top-space,
+body[data-page="journal"] .top-space,
+body[data-page="gallery"] .top-space {
+    height: max(10px, env(safe-area-inset-top));
+    min-height: 10px;
+    flex: 0 0 max(10px, env(safe-area-inset-top));
+    background: var(--pastell);
+}
+
+body[data-page="start"] header,
+body[data-page="challenge"] header,
+body[data-page="season"] header,
+body[data-page="monthly"] header,
+body[data-page="journal"] header,
+body[data-page="gallery"] header {
+    height: 62px;
+    min-height: 62px;
+    flex: 0 0 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pastell);
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="start"] .app-name,
+body[data-page="start"] .logo {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+body[data-page="start"] .badges,
+body[data-page="start"] .badges-section {
+    min-height: 62px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="start"] .label,
+body[data-page="start"] .badges-heading {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+body[data-page="start"] .badge-list,
+body[data-page="start"] .badges {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+body[data-page="start"] .badge,
+body[data-page="challenge"] .badge,
+body[data-page="season"] .badge,
+body[data-page="monthly"] .badge,
+body[data-page="journal"] .badge,
+body[data-page="gallery"] .badge {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    min-height: 31px;
+    border: 1.5px solid #91a294;
+    border-radius: 50%;
+    background: var(--pastell);
+    display: grid;
+    place-items: center;
+}
+
+body[data-page="start"] .badge svg,
+body[data-page="start"] .badge-icon {
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    stroke: var(--green-dark);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="start"] .badge-icon,
+body[data-page="challenge"] .badge-icon,
+body[data-page="season"] .badge-icon,
+body[data-page="monthly"] .badge-icon,
+body[data-page="journal"] .badge-icon,
+body[data-page="gallery"] .badge-icon {
+    box-sizing: border-box;
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    min-height: 31px;
+    padding: 5px;
+    border: 1.5px solid #91a294;
+    border-radius: 50%;
+    background: var(--pastell);
+}
+
+body[data-page="start"] main,
+body[data-page="challenge"] main,
+body[data-page="season"] main,
+body[data-page="monthly"] main,
+body[data-page="journal"] main,
+body[data-page="gallery"] main {
+    flex: 1 0 auto;
+}
+
+body[data-page="start"] footer,
+body[data-page="start"] nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="start"] .nav-item,
+body[data-page="challenge"] .nav-item,
+body[data-page="season"] .nav-item,
+body[data-page="monthly"] .nav-item,
+body[data-page="journal"] .nav-item,
+body[data-page="gallery"] .nav-item {
+    width: 25%;
+    min-width: 0;
+    height: 100%;
+    flex: 0 0 25%;
+    box-sizing: border-box;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--muted);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    line-height: 1.1;
+    font-weight: 400;
+    text-align: center;
+    text-decoration: none;
+}
+
+body[data-page="start"] .nav-item svg,
+body[data-page="challenge"] .nav-item svg,
+body[data-page="season"] .nav-item svg,
+body[data-page="monthly"] .nav-item svg,
+body[data-page="journal"] .nav-item svg,
+body[data-page="gallery"] .nav-item svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    fill: none;
+    stroke: var(--green-dark);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="start"] .nav-item.active,
+body[data-page="challenge"] .nav-item.active,
+body[data-page="challenge"] .nav-item.active,
+body[data-page="season"] .nav-item.active,
+body[data-page="season"] .nav-item.active,
+body[data-page="monthly"] .nav-item.active,
+body[data-page="monthly"] .nav-item.active,
+body[data-page="journal"] .nav-item.active,
+body[data-page="gallery"] .nav-item.active {
+    color: var(--green-dark);
+    font-weight: 600;
+}
+
+body[data-page="start"] .nav-item:active,
+body[data-page="start"] .nav-item:active svg {
+    transform: scale(0.9);
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="start"] {
+        min-height: 100vh;
+        padding: 0;
+        display: block;
+        background: var(--bg);
+    }
+
+    body[data-page="start"] .phone,
+    body[data-page="start"] .app {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+body[data-page="start"] header .app-name,
+body[data-page="start"] header .logo {
+    color: #68766d !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+body[data-page="start"] section.badges,
+body[data-page="challenge"] section.badges,
+body[data-page="season"] section.badges,
+body[data-page="monthly"] section.badges,
+body[data-page="journal"] section.badges,
+body[data-page="gallery"] section.badges {
+    min-height: 62px !important;
+    padding: 10px 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    background: #fff !important;
+    border-bottom: 1px solid var(--line) !important;
+}
+
+body[data-page="start"] section.badges > .label,
+body[data-page="challenge"] section.badges > .label,
+body[data-page="season"] section.badges > .label,
+body[data-page="monthly"] section.badges > .label,
+body[data-page="journal"] section.badges > .label,
+body[data-page="gallery"] section.badges > .label {
+    flex: 0 0 auto !important;
+}
+
+body[data-page="start"] section.badges .badge-list,
+body[data-page="challenge"] section.badges .badge-list,
+body[data-page="season"] section.badges .badge-list,
+body[data-page="monthly"] section.badges .badge-list,
+body[data-page="journal"] section.badges .badge-list,
+body[data-page="gallery"] section.badges .badge-list {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    margin-left: auto !important;
+}
+
+body[data-page="start"] section.badges .badge,
+body[data-page="challenge"] section.badges .badge,
+body[data-page="season"] section.badges .badge,
+body[data-page="monthly"] section.badges .badge,
+body[data-page="journal"] section.badges .badge,
+body[data-page="gallery"] section.badges .badge {
+    width: 31px !important;
+    height: 31px !important;
+    min-width: 31px !important;
+    min-height: 31px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 1.5px solid #91a294 !important;
+    border-radius: 50% !important;
+    background: var(--pastell) !important;
+}
+
+body[data-page="start"] section.badges .badge svg,
+body[data-page="challenge"] section.badges .badge svg,
+body[data-page="season"] section.badges .badge svg,
+body[data-page="monthly"] section.badges .badge svg,
+body[data-page="journal"] section.badges .badge svg,
+body[data-page="gallery"] section.badges .badge svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    fill: none !important;
+    stroke: var(--green-dark) !important;
+    stroke-width: 1.5 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+body[data-page="start"] .nav-item svg,
+body[data-page="challenge"] .nav-item svg,
+body[data-page="season"] .nav-item svg,
+body[data-page="monthly"] .nav-item svg,
+body[data-page="journal"] .nav-item svg,
+body[data-page="gallery"] .nav-item svg {
+    width: 23px !important;
+    height: 23px !important;
+    flex: 0 0 23px !important;
+}
+
+body[data-page="start"] .najo-nav,
+body[data-page="start"] footer.najo-nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="start"] .najo-nav .nav-item,
+body[data-page="challenge"] .najo-nav .nav-item,
+body[data-page="season"] .najo-nav .nav-item,
+body[data-page="monthly"] .najo-nav .nav-item,
+body[data-page="journal"] .najo-nav .nav-item,
+body[data-page="gallery"] .najo-nav .nav-item {
+    width: 25%;
+    min-width: 0;
+    height: 100%;
+    flex: 0 0 25%;
+    box-sizing: border-box;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--muted);
+    font: 11px Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    text-align: center;
+    background: transparent;
+}
+
+body[data-page="start"] .najo-nav .nav-item svg,
+body[data-page="challenge"] .najo-nav .nav-item svg,
+body[data-page="season"] .najo-nav .nav-item svg,
+body[data-page="monthly"] .najo-nav .nav-item svg,
+body[data-page="journal"] .najo-nav .nav-item svg,
+body[data-page="gallery"] .najo-nav .nav-item svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    fill: none;
+    stroke: var(--green-dark);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="start"] .najo-nav .nav-item:active,
+body[data-page="challenge"] .najo-nav .nav-item:active,
+body[data-page="season"] .najo-nav .nav-item:active,
+body[data-page="monthly"] .najo-nav .nav-item:active,
+body[data-page="journal"] .najo-nav .nav-item:active,
+body[data-page="gallery"] .najo-nav .nav-item:active {
+    transform: scale(0.94);
+}
+
+body[data-page="challenge"],
+body[data-page="season"],
+body[data-page="monthly"] {
+    margin: 0;
+    background: #e9eee8;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body[data-page="challenge"] .top-space,
+body[data-page="season"] .top-space,
+body[data-page="monthly"] .top-space {
+    height: max(10px, env(safe-area-inset-top));
+    background: var(--pastell);
+    flex-shrink: 0;
+}
+
+body[data-page="challenge"] .app {
+    width: 100%;
+    max-width: 390px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+body[data-page="challenge"] header,
+body[data-page="season"] header,
+body[data-page="monthly"] header {
+    height: 62px;
+    background: var(--pastell);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+body[data-page="challenge"] .logo,
+body[data-page="season"] .logo,
+body[data-page="monthly"] .logo {
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--green-dark);
+}
+
+body[data-page="challenge"] .badges-section,
+body[data-page="season"] .badges-section,
+body[data-page="monthly"] .badges-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="challenge"] .badges-heading,
+body[data-page="season"] .badges-heading,
+body[data-page="monthly"] .badges-heading {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+body[data-page="challenge"] .badges {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+body[data-page="challenge"] .badge-icon,
+body[data-page="season"] .badge-icon,
+body[data-page="monthly"] .badge-icon {
+    width: 27px;
+    height: 27px;
+    stroke: var(--green-dark);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="challenge"] main {
+    flex: 0 0 auto;
+    padding: 25px 22px 10px;
+}
+
+body[data-page="challenge"] h1,
+body[data-page="journal"] h1,
+body[data-page="gallery"] h1 {
+    font-size: 23px;
+    margin: 0;
+    color: var(--green-dark);
+}
+
+body[data-page="challenge"] .intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 25px;
+}
+
+/* CHALLENGE-ÜBERSICHT – Karten und Inhalte der Challenge-Auswahl. */
+body[data-page="challenge"] .challenge-card {
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+body[data-page="challenge"] .challenge-card:last-child {
+    margin-bottom: 0;
+}
+
+body[data-page="challenge"] .challenge-image {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+body[data-page="challenge"] .challenge-content {
+    padding: 15px;
+}
+
+body[data-page="challenge"] .challenge-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body[data-page="challenge"] .challenge-title {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0;
+}
+
+body[data-page="challenge"] .challenge-description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 9px 0 0;
+}
+
+body[data-page="challenge"] .challenge-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 30px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--green-dark);
+    text-decoration: none;
+    transition: transform 0.15s ease;
+}
+
+body[data-page="challenge"] .challenge-arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="challenge"] .challenge-arrow:active {
+    transform: scale(0.94);
+}
+
+body[data-page="challenge"] nav {
+    height: 68px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    width: 100%;
+    align-items: center;
+    background: var(--bg);
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+body[data-page="challenge"] .nav-item {
+    width: 25%;
+    flex: 0 0 25%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+body[data-page="challenge"] .nav-item svg,
+body[data-page="season"] .nav-item svg,
+body[data-page="monthly"] .nav-item svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="challenge"] .nav-item:active svg,
+body[data-page="season"] .nav-item:active svg,
+body[data-page="monthly"] .nav-item:active svg {
+    transform: scale(0.9);
+}
+
+@media  (min-width: 500px) {
+
+    body[data-page="challenge"] .app {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        min-height: calc(100vh - 40px);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+}
+
+html:has(body[data-page="challenge"]) {
+    min-height: 100%;
+}
+
+body[data-page="challenge"] .phone,
+body[data-page="challenge"] .app {
+    width: min(100%, 390px);
+    min-height: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="challenge"] .app-name,
+body[data-page="challenge"] .logo {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+body[data-page="challenge"] .badges,
+body[data-page="challenge"] .badges-section {
+    min-height: 62px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="challenge"] .label,
+body[data-page="challenge"] .badges-heading {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+body[data-page="challenge"] .badge-list,
+body[data-page="challenge"] .badges {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+body[data-page="challenge"] .badge svg,
+body[data-page="challenge"] .badge-icon {
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    stroke: var(--green-dark);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="challenge"] footer,
+body[data-page="challenge"] nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="challenge"] .nav-item:active,
+body[data-page="challenge"] .nav-item:active svg {
+    transform: scale(0.9);
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="challenge"] {
+        min-height: 100vh;
+        padding: 0;
+        display: block;
+        background: var(--bg);
+    }
+
+    body[data-page="challenge"] .phone,
+    body[data-page="challenge"] .app {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+body[data-page="challenge"] header .app-name,
+body[data-page="challenge"] header .logo {
+    color: #68766d !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+body[data-page="challenge"] .najo-nav,
+body[data-page="challenge"] footer.najo-nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="season"] .app,
+body[data-page="monthly"] .app {
+    width: 100%;
+    max-width: 390px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+}
+
+body[data-page="season"] .badges,
+body[data-page="monthly"] .badges {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+body[data-page="season"] main,
+body[data-page="monthly"] main {
+    flex: 1;
+    padding: 22px 22px 25px;
+}
+
+/* CHALLENGE-DETAILS – Zurück-Button, Infokarten und Aufgabenlisten. */
+body[data-page="season"] .back-button,
+body[data-page="monthly"] .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green-dark);
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+body[data-page="season"] .back-button svg,
+body[data-page="monthly"] .back-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="season"] h1,
+body[data-page="monthly"] h1 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 9px;
+}
+
+body[data-page="season"] .intro,
+body[data-page="monthly"] .intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+}
+
+body[data-page="season"] .challenge-image,
+body[data-page="monthly"] .challenge-image {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+body[data-page="season"] .info-card,
+body[data-page="monthly"] .info-card {
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+body[data-page="season"] .info-card h2,
+body[data-page="monthly"] .info-card h2 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 9px;
+}
+
+body[data-page="season"] .info-card p,
+body[data-page="monthly"] .info-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0;
+}
+
+body[data-page="season"] .task-title,
+body[data-page="monthly"] .task-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+body[data-page="season"] .task-list,
+body[data-page="monthly"] .task-list {
+    padding-left: 19px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+body[data-page="season"] .start-button,
+body[data-page="monthly"] .start-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--green-dark);
+    border-radius: 4px;
+    background: var(--button);
+    color: var(--ink);
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: 22px;
+}
+
+body[data-page="season"] nav,
+body[data-page="monthly"] nav {
+    height: 68px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    width: 100%;
+    flex-shrink: 0;
+    background: var(--bg);
+}
+
+body[data-page="season"] .nav-item,
+body[data-page="monthly"] .nav-item {
+    width: 25%;
+    flex: 0 0 25%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+@media  (min-width: 500px) {
+
+    body[data-page="season"] .app {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        min-height: calc(100vh - 40px);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+}
+
+html:has(body[data-page="season"]) {
+    min-height: 100%;
+}
+
+body[data-page="season"] .phone,
+body[data-page="season"] .app {
+    width: min(100%, 390px);
+    min-height: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="season"] .app-name,
+body[data-page="season"] .logo {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+body[data-page="season"] .badges,
+body[data-page="season"] .badges-section {
+    min-height: 62px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="season"] .label,
+body[data-page="season"] .badges-heading {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+body[data-page="season"] .badge-list,
+body[data-page="season"] .badges {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+body[data-page="season"] .badge svg,
+body[data-page="season"] .badge-icon {
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    stroke: var(--green-dark);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="season"] footer,
+body[data-page="season"] nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="season"] .nav-item:active,
+body[data-page="season"] .nav-item:active svg {
+    transform: scale(0.9);
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="season"] {
+        min-height: 100vh;
+        padding: 0;
+        display: block;
+        background: var(--bg);
+    }
+
+    body[data-page="season"] .phone,
+    body[data-page="season"] .app {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+body[data-page="season"] header .app-name,
+body[data-page="season"] header .logo {
+    color: #68766d !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+body[data-page="season"] .najo-nav,
+body[data-page="season"] footer.najo-nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+@media  (min-width: 500px) {
+
+    body[data-page="monthly"] .app {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        min-height: calc(100vh - 40px);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+}
+
+html:has(body[data-page="monthly"]) {
+    min-height: 100%;
+}
+
+body[data-page="monthly"] .phone,
+body[data-page="monthly"] .app {
+    width: min(100%, 390px);
+    min-height: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="monthly"] .app-name,
+body[data-page="monthly"] .logo {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+body[data-page="monthly"] .badges,
+body[data-page="monthly"] .badges-section {
+    min-height: 62px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="monthly"] .label,
+body[data-page="monthly"] .badges-heading {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+body[data-page="monthly"] .badge-list,
+body[data-page="monthly"] .badges {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+body[data-page="monthly"] .badge svg,
+body[data-page="monthly"] .badge-icon {
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    stroke: var(--green-dark);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="monthly"] footer,
+body[data-page="monthly"] nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="monthly"] .nav-item:active,
+body[data-page="monthly"] .nav-item:active svg {
+    transform: scale(0.9);
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="monthly"] {
+        min-height: 100vh;
+        padding: 0;
+        display: block;
+        background: var(--bg);
+    }
+
+    body[data-page="monthly"] .phone,
+    body[data-page="monthly"] .app {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+body[data-page="monthly"] header .app-name,
+body[data-page="monthly"] header .logo {
+    color: #68766d !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+body[data-page="monthly"] .najo-nav,
+body[data-page="monthly"] footer.najo-nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="journal"] .phone,
+body[data-page="gallery"] .phone {
+    width: min(100%, 390px);
+    min-height: 780px;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="journal"] main {
+    flex: 1;
+    padding: 22px 18px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+body[data-page="journal"] h2,
+body[data-page="gallery"] h2 {
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+/* JOURNAL – Standortauswahl, Kartenbereich und Foto-Upload. */
+body[data-page="journal"] .intro,
+body[data-page="gallery"] .intro {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: -8px 0 0;
+}
+
+body[data-page="journal"] .card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body[data-page="journal"] label,
+body[data-page="gallery"] label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+body[data-page="journal"] select,
+body[data-page="journal"] input[type="text"] {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: 14px Arial;
+}
+
+body[data-page="journal"] .upload {
+    border: 1px dashed #9eaf9f;
+    border-radius: 10px;
+    background: #f4f8f3;
+    padding: 17px;
+    text-align: center;
+}
+
+body[data-page="journal"] .upload input {
+    display: none;
+}
+
+body[data-page="journal"] .upload label {
+    display: block;
+    color: var(--green-dark);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+body[data-page="journal"] .preview {
+    display: none;
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #f1f5f0;
+}
+
+body[data-page="journal"] button:not([class^="najo-badge-"]) {
+    border: 1px solid #b8cbbb;
+    border-radius: 22px;
+    background: var(--button);
+    color: #35483a;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 18px;
+    cursor: pointer;
+    text-align: center;
+}
+
+body[data-page="journal"] button:active:not([class^="najo-badge-"]),
+body[data-page="gallery"] button:active:not([class^="najo-badge-"]) {
+    transform: scale(0.97);
+}
+body[data-page="journal"] .hint {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+}
+
+body[data-page="journal"] .status {
+    font-size: 13px;
+    color: var(--green-dark);
+    min-height: 16px;
+}
+
+body[data-page="journal"] .nav-item,
+body[data-page="gallery"] .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    text-decoration: none;
+    padding: 4px 8px;
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="journal"] {
+        padding: 0;
+    }
+
+    body[data-page="journal"] .phone {
+        width: 100%;
+        min-height: 100vh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+html:has(body[data-page="journal"]) {
+    min-height: 100%;
+}
+
+body[data-page="journal"] .phone,
+body[data-page="journal"] .app {
+    width: min(100%, 390px);
+    min-height: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="journal"] .app-name,
+body[data-page="journal"] .logo {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+body[data-page="journal"] .badges,
+body[data-page="journal"] .badges-section {
+    min-height: 62px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-page="journal"] .label,
+body[data-page="journal"] .badges-heading {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+body[data-page="journal"] .badge-list,
+body[data-page="journal"] .badges {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+body[data-page="journal"] .badge svg,
+body[data-page="journal"] .badge-icon {
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    stroke: var(--green-dark);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="journal"] footer,
+body[data-page="journal"] nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="journal"] .nav-item:active,
+body[data-page="journal"] .nav-item:active svg {
+    transform: scale(0.9);
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="journal"] {
+        min-height: 100vh;
+        padding: 0;
+        display: block;
+        background: var(--bg);
+    }
+
+    body[data-page="journal"] .phone,
+    body[data-page="journal"] .app {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+body[data-page="journal"] header .app-name,
+body[data-page="journal"] header .logo {
+    color: #68766d !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+body[data-page="journal"] .najo-nav,
+body[data-page="journal"] footer.najo-nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="gallery"] main {
+    flex: 1;
+    padding: 22px 18px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body[data-page="gallery"] .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+/* GALERIE – Foto-Kacheln, Detailansicht, Pflanzenliste und Fakten. */
+body[data-page="gallery"] .count {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+body[data-page="gallery"] button:not([class^="najo-badge-"]) {
+    border: 1px solid #b8cbbb;
+    border-radius: 22px;
+    background: var(--button);
+    color: #35483a;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+body[data-page="gallery"] .secondary {
+    background: #f4f8f3;
+    color: var(--green-dark);
+}
+
+body[data-page="gallery"] .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+}
+
+body[data-page="gallery"] .entry {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+body[data-page="gallery"] .entry img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    display: block;
+    background: #f1f5f0;
+}
+
+body[data-page="gallery"] .entry-info {
+    padding: 9px;
+}
+
+body[data-page="gallery"] .entry-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body[data-page="gallery"] .entry-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+body[data-page="gallery"] .empty {
+    border: 1px dashed #aab9ac;
+    border-radius: 11px;
+    background: #f4f8f3;
+    padding: 22px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+body[data-page="gallery"] .detail {
+    display: none;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    gap: 10px;
+    flex-direction: column;
+}
+
+body[data-page="gallery"] .detail img {
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f1f5f0;
+}
+
+body[data-page="gallery"] .detail p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+body[data-page="gallery"] select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    color: var(--ink);
+    font: 14px Arial;
+}
+
+body[data-page="gallery"] .facts {
+    background: var(--pale);
+    border-radius: 9px;
+    padding: 11px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+body[data-page="gallery"] .facts ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+body[data-page="gallery"] .detail-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+body[data-page="gallery"] .status {
+    font-size: 12px;
+    color: var(--green-dark);
+    min-height: 15px;
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="gallery"] {
+        padding: 0;
+    }
+
+    body[data-page="gallery"] .phone {
+        width: 100%;
+        min-height: 100vh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+html:has(body[data-page="gallery"]) {
+    min-height: 100%;
+}
+
+body[data-page="gallery"] .phone,
+body[data-page="gallery"] .app {
+    width: min(100%, 390px);
+    min-height: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+body[data-page="gallery"] .app-name,
+body[data-page="gallery"] .logo {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+
+body[data-page="gallery"] footer,
+body[data-page="gallery"] nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+body[data-page="gallery"] .nav-item:active,
+body[data-page="gallery"] .nav-item:active svg {
+    transform: scale(0.9);
+}
+
+@media  (max-width: 420px) {
+
+    body[data-page="gallery"] {
+        min-height: 100vh;
+        padding: 0;
+        display: block;
+        background: var(--bg);
+    }
+
+    body[data-page="gallery"] .phone,
+    body[data-page="gallery"] .app {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+body[data-page="gallery"] header .app-name,
+body[data-page="gallery"] header .logo {
+    color: #68766d !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+body[data-page="gallery"] .najo-nav,
+body[data-page="gallery"] footer.najo-nav {
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    flex: 0 0 68px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+}
+
+/* GEMEINSAME BEDIENELEMENTE – Badges, Navigation und Scrollbereich. */
+body[data-page] .badge-png {
+    display:block;
+    width:19px;
+    height:19px;
+    object-fit:contain;
+}
+
+body[data-page] main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #b6cbbb transparent;
+}
+
+body[data-page] nav,
+body[data-page] footer {
+    flex-shrink: 0;
+}
+
+body[data-page="gallery"] .entry {
+    position: relative;
+}
+
+body[data-page="gallery"] .delete-entry {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: #f3caca;
+    color: #854c4c;
+    font: 500 14px/1 Arial, sans-serif;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: none;
+    appearance: none;
+}
+
+body[data-page="gallery"] .delete-entry:hover {
+    background: #edbaba;
+}
+
+body[data-page="gallery"] .delete-entry:active {
+    transform: scale(.9);
+}
+
+/* GERÄTEGRÖSSE & SCROLLEN – einheitliche Handyfläche auf allen Seiten.
+   Der äußere Bereich und der scrollbare Inhaltsbereich werden hier festgelegt. */
+
+body[data-page] {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+body[data-page] .phone,
+body[data-page] .app {
+    width: min(100%, 390px);
+    height: 780px;
+    max-height: calc(100dvh - 40px);
+    min-height: 0;
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+body[data-page] main {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+body[data-page] header,
+body[data-page] .top-space,
+body[data-page] section.badges,
+body[data-page] footer,
+body[data-page] .najo-nav {
+    flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+
+    body[data-page] {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: block;
+        padding: 0;
+        background: var(--bg);
+    }
+
+    body[data-page] .phone,
+    body[data-page] .app {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        min-height: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* ==========================================================
+   EINHEITLICHER APP-RAHMEN
+   Alle NaJo-Seiten verwenden dieselbe Position und Größe wie
+   system.html. Nur der Inhaltsbereich im Handy scrollt.
+   ========================================================== */
+
+/* Die Webseite selbst bleibt stehen und bekommt keinen Außen-Scrollbalken. */
+html:has(body[data-page]) {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body[data-page="start"],
+body[data-page="challenge"],
+body[data-page="season"],
+body[data-page="monthly"],
+body[data-page="journal"],
+body[data-page="gallery"] {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+/* Einheitlicher Handyrahmen – identisch zu den Maßen aus system.html. */
+body[data-page="start"] .phone,
+body[data-page="start"] .app,
+body[data-page="challenge"] .phone,
+body[data-page="challenge"] .app,
+body[data-page="season"] .phone,
+body[data-page="season"] .app,
+body[data-page="monthly"] .phone,
+body[data-page="monthly"] .app,
+body[data-page="journal"] .phone,
+body[data-page="journal"] .app,
+body[data-page="gallery"] .phone,
+body[data-page="gallery"] .app {
+    width: min(100%, 390px);
+    height: 780px;
+    max-height: calc(100dvh - 40px);
+    min-height: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    background: var(--bg);
+    box-shadow: 0 12px 32px #26352d18;
+}
+
+/* Nur main scrollt. Kopfbereich und Navigation bleiben sichtbar. */
+body[data-page="start"] main,
+body[data-page="challenge"] main,
+body[data-page="season"] main,
+body[data-page="monthly"] main,
+body[data-page="journal"] main,
+body[data-page="gallery"] main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+body[data-page="start"] footer,
+body[data-page="start"] .najo-nav,
+body[data-page="challenge"] footer,
+body[data-page="challenge"] .najo-nav,
+body[data-page="season"] footer,
+body[data-page="season"] .najo-nav,
+body[data-page="monthly"] footer,
+body[data-page="monthly"] .najo-nav,
+body[data-page="journal"] footer,
+body[data-page="journal"] .najo-nav,
+body[data-page="gallery"] footer,
+body[data-page="gallery"] .najo-nav {
+    flex: 0 0 68px;
+    min-height: 68px;
+}
+
+/* Auf kleinen Geräten füllt das Handy den Bildschirm vollständig aus. */
+@media (max-width: 420px) {
+    body[data-page="start"],
+    body[data-page="challenge"],
+    body[data-page="season"],
+    body[data-page="monthly"],
+    body[data-page="journal"],
+    body[data-page="gallery"] {
+        padding: 0;
+    }
+
+    body[data-page="start"] .phone,
+    body[data-page="start"] .app,
+    body[data-page="challenge"] .phone,
+    body[data-page="challenge"] .app,
+    body[data-page="season"] .phone,
+    body[data-page="season"] .app,
+    body[data-page="monthly"] .phone,
+    body[data-page="monthly"] .app,
+    body[data-page="journal"] .phone,
+    body[data-page="journal"] .app,
+    body[data-page="gallery"] .phone,
+    body[data-page="gallery"] .app {
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+
+/* STARTSEITE – Pfeile und aufklappbare Filter für die Zeichenbegriffe. */
+body[data-page="start"] .task-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+body[data-page="start"] .term-filter-toggle {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #ffffff;
+    color: transparent;
+    font-size: 0;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Der Pfeil wird unabhängig von der Schrift-Baseline exakt im Kreis zentriert. */
+body[data-page="start"] .term-filter-toggle::before {
+    content: "⌄";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -58%);
+    color: var(--green-dark);
+    font-size: 17px;
+    line-height: 1;
+}
+
+body[data-page="start"] .term-filter-toggle[aria-expanded="true"] {
+    background: var(--pastell);
+    transform: rotate(180deg);
+}
+
+body[data-page="start"] .term-filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+body[data-page="start"] .term-filter-panel[hidden] {
+    display: none;
+}
+
+body[data-page="start"] .term-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+body[data-page="start"] .term-filter-close {
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--pale);
+    color: var(--green-dark);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+body[data-page="start"] .term-filter-panel p {
+    margin: -5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+body[data-page="start"] .term-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+body[data-page="start"] .term-filter-group > strong {
+    color: var(--green-dark);
+    font-size: 12px;
+}
+
+body[data-page="start"] .term-filter-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px;
+}
+
+body[data-page="start"] .term-filter-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+body[data-page="start"] .term-filter-option input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--green-dark);
+    flex-shrink: 0;
+}
+
+body[data-page="start"] .term-filter-reset {
+    align-self: flex-start;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--pale);
+    color: var(--green-dark);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* STARTSEITE – Karte liegt direkt unter den beiden Zeichenbegriffen. */
+body[data-page="start"] .task-map-section {
+    width: 100%;
+    margin: 0;
+}
+
+body[data-page="start"] .task-map-section .najo-map-title {
+    margin-top: 0;
+}
+
+
+/* EINSTELLUNGEN – gemeinsamer Handyrahmen, Kopfbereich, Badges und Navigation. */
+html:has(body[data-page="settings"]) {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+body[data-page="settings"] {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #e9eee9;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+body[data-page="settings"] *,
+body[data-page="settings"] *::before,
+body[data-page="settings"] *::after { box-sizing: border-box; }
+
+body[data-page="settings"] .phone {
+    width: min(100%, 390px);
+    height: min(780px, calc(100dvh - 40px));
+    min-height: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid #aab5ab;
+    border-radius: 26px;
+    box-shadow: 0 12px 32px #26352d18;
+}
+body[data-page="settings"] .top-space {
+    height: max(10px, env(safe-area-inset-top));
+    min-height: 10px;
+    flex: 0 0 max(10px, env(safe-area-inset-top));
+    background: var(--pastell);
+}
+body[data-page="settings"] header {
+    height: 62px;
+    min-height: 62px;
+    flex: 0 0 62px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pastell);
+    border-bottom: 1px solid var(--line);
+}
+body[data-page="settings"] .app-name {
+    margin: 0;
+    color: var(--ink);
+    font: 600 17px/1 Arial, Helvetica, sans-serif;
+}
+body[data-page="settings"] .badges {
+    height: 62px;
+    min-height: 62px;
+    flex: 0 0 62px;
+    margin: 0;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+body[data-page="settings"] .label {
+    margin: 0;
+    color: var(--ink);
+    font: 600 15px/1.2 Arial, Helvetica, sans-serif;
+}
+body[data-page="settings"] .badge-list {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+body[data-page="settings"] .badge {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid #91a294;
+    border-radius: 50%;
+    background: var(--pastell);
+}
+body[data-page="settings"] .badge-png {
+    display: block;
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+body[data-page="settings"] main {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 22px 18px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #b6cbbb transparent;
+}
+body[data-page="settings"] h1 { margin: 0; color: var(--green-dark); font-size: 23px; }
+body[data-page="settings"] h2 { margin: 0; font-size: 16px; }
+body[data-page="settings"] .intro { margin: -8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+body[data-page="settings"] .card {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+body[data-page="settings"] .description { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+body[data-page="settings"] .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+body[data-page="settings"] .setting-text { display: flex; flex-direction: column; gap: 4px; }
+body[data-page="settings"] .setting-title { font-size: 14px; font-weight: 600; }
+body[data-page="settings"] .setting-description { color: var(--muted); font-size: 12px; line-height: 1.4; }
+body[data-page="settings"] .switch { position: relative; width: 43px; height: 24px; flex-shrink: 0; }
+body[data-page="settings"] .switch input { width: 0; height: 0; opacity: 0; }
+body[data-page="settings"] .switch-track { position: absolute; inset: 0; background: #dce3dc; border: 1px solid #aab5ab; border-radius: 20px; cursor: pointer; transition: .2s; }
+body[data-page="settings"] .switch-track::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: .2s; }
+body[data-page="settings"] .switch input:checked + .switch-track { background: var(--button); }
+body[data-page="settings"] .switch input:checked + .switch-track::before { transform: translateX(19px); }
+body[data-page="settings"] select { padding: 9px 28px 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); font: 13px Arial, Helvetica, sans-serif; cursor: pointer; }
+body[data-page="settings"] .status { margin: 0; color: var(--green-dark); font-size: 12px; line-height: 1.4; }
+body[data-page="settings"] .najo-nav,
+body[data-page="settings"] footer.najo-nav {
+    width: 100%; height: 68px; min-height: 68px; flex: 0 0 68px;
+    margin: 0; padding: 0 8px; display: flex; align-items: center;
+    justify-content: space-around; background: #fff; border-top: 1px solid var(--line);
+}
+body[data-page="settings"] .nav-item {
+    width: 25%; min-width: 0; height: 100%; flex: 0 0 25%;
+    padding: 4px 2px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+    color: var(--muted); font: 11px Arial, Helvetica, sans-serif; text-decoration: none;
+}
+body[data-page="settings"] .nav-item svg { width: 23px; height: 23px; fill: none; stroke: var(--green-dark); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body[data-page="settings"] .nav-item.active { color: var(--green-dark); font-weight: 600; }
+@media (max-width: 420px) {
+    body[data-page="settings"] { padding: 0; background: var(--bg); }
+    body[data-page="settings"] .phone {
+        width: 100%; height: 100dvh; max-height: 100dvh;
+        border: 0; border-radius: 0; box-shadow: none;
+    }
+}
+
+/* ==========================================================
+   EINSTELLUNGEN – vollständige Darkmode-Farben
+   Diese Regeln greifen nur, wenn der Darkmode-Schalter aktiv ist.
+   Der äußere Webseitenhintergrund bleibt bewusst unverändert.
+   ========================================================== */
+
+body[data-page="settings"].dark {
+    --color-surface-page: #202b25;
+    --color-surface-card: #2b3930;
+    --color-surface-soft: #34483a;
+    --color-surface-brand: #34483a;
+    --color-surface-button: #526f58;
+    --color-text-primary: #e6eee7;
+    --color-text-muted: #b3c0b5;
+    --color-text-accent: #b5d3b8;
+    --color-border: #45554a;
+
+    --bg: var(--color-surface-page);
+    --ink: var(--color-text-primary);
+    --muted: var(--color-text-muted);
+    --line: var(--color-border);
+    --green-dark: var(--color-text-accent);
+    --pale: var(--color-surface-soft);
+    --button: var(--color-surface-button);
+    --pastell: var(--color-surface-brand);
+}
+
+/* Dunkler Kopfbereich und Badge-Leiste */
+body[data-page="settings"].dark .phone,
+body[data-page="settings"].dark main {
+    background: var(--bg);
+}
+
+body[data-page="settings"].dark .top-space,
+body[data-page="settings"].dark header {
+    background: var(--pastell);
+    border-color: var(--line);
+}
+
+body[data-page="settings"].dark .app-name,
+body[data-page="settings"].dark .label {
+    color: var(--ink);
+}
+
+body[data-page="settings"].dark .badges {
+    background: var(--color-surface-card);
+    border-color: var(--line);
+}
+
+body[data-page="settings"].dark .badge {
+    background: var(--pale);
+    border-color: #718779;
+}
+
+/* Einstellungskarten und sämtliche Texte */
+body[data-page="settings"].dark .card {
+    background: var(--color-surface-card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+body[data-page="settings"].dark h1,
+body[data-page="settings"].dark h2,
+body[data-page="settings"].dark .setting-title,
+body[data-page="settings"].dark .setting-row strong {
+    color: var(--ink);
+}
+
+body[data-page="settings"].dark .intro,
+body[data-page="settings"].dark .description,
+body[data-page="settings"].dark .setting-description {
+    color: var(--muted);
+}
+
+/* Auswahlfeld und Schalter */
+body[data-page="settings"].dark select {
+    background: #202b25;
+    color: var(--ink);
+    border-color: var(--line);
+    color-scheme: dark;
+}
+
+body[data-page="settings"].dark .switch-track {
+    background: #45554a;
+    border-color: #718276;
+}
+
+body[data-page="settings"].dark .switch input:checked + .switch-track {
+    background: #66866d;
+}
+
+body[data-page="settings"].dark .switch-track::before {
+    background: #f5f8f5;
+}
+
+/* Untere Navigation und Scrollleiste */
+body[data-page="settings"].dark .najo-nav,
+body[data-page="settings"].dark footer.najo-nav {
+    background: var(--color-surface-card);
+    border-color: var(--line);
+}
+
+body[data-page="settings"].dark .nav-item {
+    color: var(--muted);
+}
+
+body[data-page="settings"].dark .nav-item svg {
+    stroke: var(--green-dark);
+}
+
+body[data-page="settings"].dark .nav-item.active {
+    color: var(--green-dark);
+}
+
+body[data-page="settings"].dark main {
+    scrollbar-color: #718779 transparent;
+}
+
+/*loading screen stuffs */
+
+.screen-content {
+    position: relative;
+    overflow: hidden;
+}
+
+.najo-loader[hidden] {
+    display: none !important;
+}
+
+.najo-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fbfcf8;
+    text-align: center;
+    padding: 20px;
+}
+
+
+.loader-content {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loader-logo {
+  color: #68766d;
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.loader-plant {
+  width: 125px;
+  height: 145px;
+  margin-bottom: 20px;
+}
+
+.plant-fill {
+  fill: #91b49a;
+}
+
+.loader-content h2 {
+  color: #496653;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.loader-content p {
+  color: #68766d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+
+/* Errorbildschirm stuffs */
+.najo-error[hidden] {
+    display: none !important;
+}
+
+.najo-error {
+    position: absolute;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #fbfcf8;
+    text-align: center;
+}
+
+.error-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.error-plant {
+    margin: 12px 0;
+}
+
+.error-content h2 {
+    color: #496653;
+    margin: 0;
+}
+
+.error-content p {
+    color: #68766d;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 280px;
+}
+
+.error-retry-button {
+    margin-top: 12px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 24px;
+    background: #b6d4bb;
+    color: #29382f;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+
+
+
+/* ==========================================================
+   NAJO BADGES – gemeinsames Panel auf allen Seiten
+
+========================================================== */
+
+/* Äußerer Bereich */
+#najoBadges {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+/* Eingeklappte Badge-Leiste */
+.najo-badge-bar {
+    width: 100%;
+    min-height: 62px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    background: #fff;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+
+    color: var(--ink);
+    font: 600 15px/1.2 Arial, Helvetica, sans-serif;
+    text-align: left;
+
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.najo-badge-bar .najo-badge-label {
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--ink);
+    font: 600 15px/1.2 Arial, Helvetica, sans-serif;
+}
+
+/* Vorschau der drei zuletzt freigeschalteten Badges */
+.najo-badge-preview {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.najo-badge-preview img {
+    display: block;
+    width: 31px;
+    height: 31px;
+    box-sizing: border-box;
+    padding: 5px;
+
+    border: 1.5px solid #91a294;
+    border-radius: 50%;
+    background: var(--pastell);
+
+    object-fit: contain;
+}
+
+/* Pfeil rechts */
+.najo-badge-bar {
+    position: relative;
+    padding-right: 48px;
+}
+
+.najo-badge-arrow {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+
+    width: 17px;
+    height: 17px;
+
+    display: block;
+    margin: 0;
+
+    transform: translateY(-50%);
+}
+
+.najo-badge-arrow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 7px;
+    height: 7px;
+
+    border-right: 1.8px solid var(--green-dark);
+    border-bottom: 1.8px solid var(--green-dark);
+
+    transform: translate(-50%, -70%) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.najo-badge-arrow.is-open::before {
+    transform: translate(-50%, -30%) rotate(225deg);
+}
+
+
+
+/* Dropdown direkt unter der Leiste */
+.najo-badge-overlay {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 120;
+
+    box-sizing: border-box;
+    padding: 16px 18px 18px;
+
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 18px #26352d18;
+}
+
+.najo-badge-overlay[hidden] {
+    display: none !important;
+}
+
+/* Dropdown-Überschrift */
+.najo-badge-heading {
+    margin: 0 0 14px;
+    color: var(--ink);
+    font: 600 15px/1.3 Arial, Helvetica, sans-serif;
+}
+
+/* Badge-Raster */
+.najo-badge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    gap: 16px 10px;
+}
+
+/* Einzelner Badge-Button */
+.najo-badge-item {
+    min-width: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+
+    font: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.najo-badge-item:active {
+    transform: scale(0.96);
+}
+
+/* Runder grüner Badge-Kreis */
+.najo-badge-circle {
+    width: 54px;
+    height: 54px;
+    box-sizing: border-box;
+
+    display: grid;
+    place-items: center;
+
+    padding: 9px;
+    border: 1.5px solid #91a294;
+    border-radius: 50%;
+    background: var(--pastell);
+
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.najo-badge-circle img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+/* Noch nicht freigeschaltete Badges */
+.najo-badge-item.is-locked .najo-badge-circle {
+    opacity: 0.42;
+    filter: grayscale(1);
+}
+
+.najo-badge-name {
+    max-width: 76px;
+    color: var(--ink);
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Hintergrund der Detailansicht */
+.najo-badge-detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 22px;
+
+    background: rgba(36, 52, 38, 0.22);
+}
+
+/* Detailkarte */
+.najo-badge-detail {
+    width: min(100%, 310px);
+    box-sizing: border-box;
+    padding: 28px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    background: #f5faf2;
+    border: 1px solid #d3ddd3;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #26352d25;
+
+    text-align: center;
+
+    position: relative;
+}
+
+/* Schließen-Knopf oben rechts in der Detailkarte */
+
+.najo-badge-detail-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    background: transparent;
+    color: var(--green-dark);
+
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Name des Badges */
+.najo-badge-detail-name {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+/* Drehbares Badge */
+.najo-badge-flip {
+    width: 150px;
+    height: 150px;
+    flex: 0 0 auto;
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    perspective: 900px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.najo-badge-flip-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+.najo-badge-flip.is-flipped .najo-badge-flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* Vorder- und Rückseite */
+.najo-badge-flip-front,
+.najo-badge-flip-back {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 16px;
+
+    border: 1.5px solid #91a294;
+    border-radius: 50%;
+    background: var(--pastell);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.najo-badge-flip-front img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.najo-badge-flip-back {
+    transform: rotateY(180deg);
+    color: var(--green-dark);
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* Hinweis unter dem Badge */
+.najo-badge-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Kleine Bildschirme */
+@media (max-width: 360px) {
+    .najo-badge-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .najo-badge-bar {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .najo-badge-overlay {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+
+
+
+

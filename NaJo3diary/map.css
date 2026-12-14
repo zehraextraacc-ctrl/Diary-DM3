@@ -1,0 +1,152 @@
+.najo-map-section {
+    margin: 18px 0 22px;
+}
+
+.najo-map-title {
+    margin: 0 0 6px;
+    color: var(--ink, #29382f);
+    font-size: 17px;
+}
+
+.najo-map-help {
+    margin: 0 0 12px;
+    color: var(--muted, #68766d);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* Kartenfläche */
+
+.najo-map {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.42 / 1;
+    overflow: hidden;
+    border: 1px solid var(--line, #d3ddd3);
+    border-radius: 13px;
+    background: #f7faf3;
+}
+
+/* SVG-Grundfläche */
+
+.najo-map svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Botanischer Garten – grüne Fläche */
+
+.najo-map svg .outline {
+    fill: #e2eddc !important;
+    stroke: #8fa995;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+/* Wege */
+
+.najo-map svg .path {
+    fill: none !important;
+    stroke: #fbfcf8;
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Teich */
+
+.najo-map svg .pond {
+    fill: #c8dedb !important;
+    stroke: #a8c8c0;
+    stroke-width: 2;
+}
+
+/* Standort-Pins */
+
+.najo-map .map-pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 1.5px solid #8eaa96;
+    border-radius: 50%;
+
+    background: #fbfcf8;
+    color: #496653;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    box-shadow: 0 1px 3px #29382f22;
+    line-height: 1;
+}
+
+.najo-map .map-pin:hover {
+    background: #eef4ee;
+}
+
+.najo-map .map-pin:active {
+    transform: translate(-50%, -50%) scale(.92);
+}
+
+/* Ausgewählter Standort */
+
+.najo-map .map-pin.is-selected {
+    background: #b6d4bb;
+    border: 2px solid #496653;
+    color: #35483a;
+}
+
+/* Tastatur-Fokus */
+
+.najo-map .map-pin:focus-visible {
+    outline: 2px solid #496653;
+    outline-offset: 2px;
+}
+
+/* Auswahltext */
+
+.najo-map-selection {
+    min-height: 20px;
+    margin: 9px 0 10px;
+    color: #496653;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Zufallsgenerator */
+
+.najo-map-random {
+    width: 100%;
+    border: 1px solid #8bcbab;
+    border-radius: 22px;
+    background: #b6d4bb;
+    color: #35483a;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 18px;
+    cursor: pointer;
+}
+
+.najo-map-random:active {
+    transform: scale(.97);
+}
+
+/* Kleine Bildschirme */
+
+@media (max-width: 380px) {
+    .najo-map .map-pin {
+        width: 27px;
+        height: 27px;
+    }
+}
