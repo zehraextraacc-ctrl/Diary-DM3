@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+
+    <title>NaJo – Challenges</title>
+
+    <link href="style.css" rel="stylesheet" />
+    <script src="NaJo_Preferences.js" defer></script>
+    <script src="loading/NaJo_Loading.js" defer></script>
+    <script src="NaJo_Badges.js" defer></script>
+    <script src="NaJo_Badges_UI.js" defer></script>
+  </head>
+
+  <body data-page="challenge">
+    <div class="app">
+      <div class="top-space"></div>
+
+      <header>
+        <div class="logo">NaJo</div>
+      </header>
+
+      <div id="najoBadges"></div>
+
+      <main id="screenContent" class="screen-content">
+        <h1 data-de="Challenges" data-en="Challenges">Challenges</h1>
+
+        <p
+          class="intro"
+          data-de="Entdecke die Natur und halte deine Beobachtungen in deinem Nature Journal fest."
+          data-en="Discover nature and capture your observations in your Nature Journal."
+        >
+          Entdecke die Natur und halte deine Beobachtungen in deinem Nature
+          Journal fest.
+        </p>
+
+        <section class="challenge-card">
+          <img
+            alt="Verschneiter Winterwald"
+            class="challenge-image"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Dense%2C_snow-covered_forest_in_Northern_Ontario_during_late_winter.jpg"
+          />
+
+          <div class="challenge-content">
+            <div class="challenge-top">
+              <h2
+                class="challenge-title"
+                data-de="Jahreszeiten Challenge"
+                data-en="Seasons Challenge"
+              >
+                Jahreszeiten Challenge
+              </h2>
+
+              <a
+                aria-label="Jahreszeiten Challenge öffnen"
+                data-aria-de="Jahreszeiten Challenge öffnen"
+                data-aria-en="Open Seasons Challenge"
+                class="challenge-arrow"
+                href="NaJo_JahreszeitenChallenge_UI.html"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </div>
+
+            <p
+              class="challenge-description"
+              data-de="Beobachte, wie sich die Natur im Laufe der Jahreszeiten verändert. Entdecke Farben, Pflanzen und besondere Details."
+              data-en="Observe how nature changes throughout the seasons. Discover colors, plants and special details."
+            >
+              Beobachte, wie sich die Natur im Laufe der Jahreszeiten verändert.
+              Entdecke Farben, Pflanzen und besondere Details.
+            </p>
+          </div>
+        </section>
+
+        <section class="challenge-card">
+          <img
+            alt="Ein einzelner kahler Baum im Schnee"
+            class="challenge-image"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Lone_bare_tree_in_a_snowstorm%2C_Quebec_City.jpg"
+          />
+
+          <div class="challenge-content">
+            <div class="challenge-top">
+              <h2
+                class="challenge-title"
+                data-de="Monthly Challenge"
+                data-en="Monthly Challenge"
+              >
+                Monthly Challenge
+              </h2>
+
+              <a
+                aria-label="Monthly Challenge öffnen"
+                data-aria-de="Monthly Challenge öffnen"
+                data-aria-en="Open Monthly Challenge"
+                class="challenge-arrow"
+                href="NaJo_MonthlyChallenge_UI.html"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </div>
+
+            <p
+              class="challenge-description"
+              data-de="Stelle dich jeden Monat einer neuen Zeichenaufgabe und entdecke die kleinen Details der Natur."
+              data-en="Take on a new drawing challenge every month and discover the small details of nature."
+            >
+              Stelle dich jeden Monat einer neuen Zeichenaufgabe und entdecke
+              die kleinen Details der Natur.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="najo-nav">
+        <a aria-label="Home" class="nav-item" href="NaJo_Start_UI.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"></path>
+          </svg>
+          <span data-de="Home" data-en="Home">Home</span>
+        </a>
+
+        <a aria-label="Galerie" class="nav-item" href="NaJo_Galerie_UI.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect height="18" rx="3" width="18" x="3" y="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 21"></path>
+          </svg>
+          <span data-de="Galerie" data-en="Gallery">Galerie</span>
+        </a>
+
+        <a
+          aria-label="Challenges"
+          class="nav-item active"
+          href="NaJo_Challenge_UI.html"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M8 5H5v16h14V5h-3"></path>
+            <path d="M9 3h6v4H9z"></path>
+            <path d="m9 14 2 2 4-4"></path>
+          </svg>
+          <span data-de="Challenges" data-en="Challenges">Challenges</span>
+        </a>
+
+        <a aria-label="Settings" class="nav-item" href="NaJo_System_UI.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.6.9l2.1-.6 2 3.5-1.5 1.6a7.5 7.5 0 0 1 0 1.8l1.5 1.6-2 3.5-2.1-.6a7.5 7.5 0 0 1-1.6.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.6-.9l-2.1.6-2-3.5 1.5-1.6a7.5 7.5 0 0 1 0-1.8L3.7 8.7l2-3.5 2.1.6a7.5 7.5 0 0 1 1.6-.9L10 2.8Z"
+            ></path>
+            <circle cx="12" cy="11.2" r="2.5"></circle>
+          </svg>
+          <span data-de="Settings" data-en="Settings">Settings</span>
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>
