@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>NaJo – Galerie</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="NaJo_Preferences.js" defer></script>
+    <script src="loading/NaJo_Loading.js" defer></script>
+    <script src="NaJo_Badges.js" defer></script>
+    <script src="NaJo_Badges_UI.js" defer></script>
+  </head>
+
+  <body data-page="gallery">
+    <div class="phone">
+      <div class="top-space"></div>
+
+      <header>
+        <div class="app-name">NaJo</div>
+      </header>
+
+      <div id="najoBadges"></div>
+
+      <main id="screenContent" class="screen-content">
+        <h1 data-de="Deine Galerie" data-en="Your Gallery">Deine Galerie</h1>
+
+        <p
+          class="intro"
+          data-de="Deine gesammelten Zeichnungen und Naturentdeckungen."
+          data-en="Your collected drawings and nature discoveries."
+        >
+          Deine gesammelten Zeichnungen und Naturentdeckungen.
+        </p>
+
+        <div class="toolbar">
+          <span class="count" id="count">0 Einträge</span>
+          <button
+            class="secondary"
+            onclick="location.href = 'NaJo_Journal_UI.html'"
+            data-de="＋ Foto hinzufügen"
+            data-en="＋ Add photo"
+          >
+            ＋ Foto hinzufügen
+          </button>
+        </div>
+
+        <div class="empty" id="empty">
+          Hier ist noch Platz für deine Entdeckungen.<br />
+          Speichere dein erstes Foto im Journal.
+        </div>
+
+        <div class="grid" id="grid"></div>
+
+        <section class="detail" id="detail">
+          <h2 id="detailTitle" data-de="Deine Zeichnung" data-en="Your Drawing">Deine Zeichnung</h2>
+
+          <img id="detailImage" alt="Gespeicherte Zeichnung" />
+
+          <p id="detailMeta"></p>
+
+          <div>
+            <label
+              for="plant"
+              data-de="Welche Pflanze hast du gezeichnet?"
+              data-en="Which plant did you draw?"
+            >
+              Welche Pflanze hast du gezeichnet?
+            </label>
+            <select id="plant">
+              <option value="">Pflanze auswählen …</option>
+            </select>
+          </div>
+
+          <div class="facts" id="facts" hidden></div>
+
+          <div class="detail-actions">
+            <button
+              id="savePlant"
+              data-de="Pflanze zuordnen"
+              data-en="Assign plant"
+            >
+              Pflanze zuordnen
+            </button>
+            <button
+              class="secondary"
+              id="closeDetail"
+              data-de="Schließen"
+              data-en="Close"
+            >
+              Schließen
+            </button>
+          </div>
+
+          <p class="status" id="detailStatus"></p>
+        </section>
+      </main>
+
+      <footer class="najo-nav">
+        <a class="nav-item" href="NaJo_Start_UI.html">
+          <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" />
+          </svg>
+          <span data-de="Home" data-en="Home">Home</span>
+        </a>
+
+        <a class="nav-item active" href="NaJo_Galerie_UI.html">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span data-de="Galerie" data-en="Gallery">Galerie</span>
+        </a>
+
+        <a class="nav-item" href="NaJo_Challenge_UI.html">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5H5v16h14V5h-3" />
+            <path d="M9 3h6v4H9z" />
+            <path d="m9 14 2 2 4-4" />
+          </svg>
+          <span data-de="Challenges" data-en="Challenges">Challenges</span>
+        </a>
+
+        <a class="nav-item" href="NaJo_System_UI.html">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.6.9l2.1-.6 2 3.5-1.5 1.6a7.5 7.5 0 0 1 0 1.8l1.5 1.6-2 3.5-2.1-.6a7.5 7.5 0 0 1-1.6.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.6-.9l-2.1.6-2-3.5 1.5-1.6a7.5 7.5 0 0 1 0-1.8L3.7 8.7l2-3.5 2.1.6a7.5 7.5 0 0 1 1.6-.9L10 2.8Z"
+            />
+            <circle cx="12" cy="11.2" r="2.5" />
+          </svg>
+          <span data-de="Settings" data-en="Settings">Settings</span>
+        </a>
+      </footer>
+    </div>
+
+    <script>
+      const DB_NAME = "NaJoDatabase";
+      const STORE = "entries";
+
+      function currentLang() {
+        return localStorage.getItem("najo_language") === "en" ? "en" : "de";
+      }
+
+      const G_TEXT = {
+        de: {
+          entrySingular: "Eintrag",
+          entryPlural: "Einträge",
+          emptyHtml:
+            "Hier ist noch Platz für deine Entdeckungen.<br />Speichere dein erstes Foto im Journal.",
+          ownDiscovery: "Eigene Entdeckung",
+          yourDrawing: "Deine Zeichnung",
+          deleteTitle: "Eintrag löschen",
+          deleteConfirm:
+            "Möchtest du dieses Bild wirklich aus deiner Galerie löschen?",
+          deleteError: "Das Bild konnte leider nicht gelöscht werden.",
+          selectPlantPlaceholder: "Pflanze auswählen …",
+          factsHeading: "Wissenswertes über ",
+          selectPlantFirst: "Bitte wähle zuerst eine Pflanze aus.",
+          plantSaved: "Pflanze wurde deinem Bild zugeordnet.",
+          plantSaveError: "Die Zuordnung konnte nicht gespeichert werden.",
+          loadError:
+            "Die Galerie konnte nicht geladen werden. Bitte öffne die Seiten über denselben Webserver oder GitHub Pages."
+        },
+        en: {
+          entrySingular: "entry",
+          entryPlural: "entries",
+          emptyHtml:
+            "There is still room here for your discoveries.<br />Save your first photo in the journal.",
+          ownDiscovery: "Own Discovery",
+          yourDrawing: "Your Drawing",
+          deleteTitle: "Delete entry",
+          deleteConfirm:
+            "Do you really want to delete this picture from your gallery?",
+          deleteError: "Unfortunately, the picture could not be deleted.",
+          selectPlantPlaceholder: "Select a plant …",
+          factsHeading: "Interesting facts about ",
+          selectPlantFirst: "Please select a plant first.",
+          plantSaved: "Plant has been assigned to your picture.",
+          plantSaveError: "The assignment could not be saved.",
+          loadError:
+            "The gallery could not be loaded. Please open the pages via the same web server or GitHub Pages."
+        }
+      };
+
+      const plantNamesEn = {
+        Gänseblümchen: "Daisy",
+        Löwenzahn: "Dandelion",
+        Rotbuche: "European Beech",
+        Farn: "Fern",
+        Lavendel: "Lavender",
+        Sonnenblume: "Sunflower",
+        Rose: "Rose",
+        Schneeglöckchen: "Snowdrop",
+        Ahorn: "Maple",
+        Kiefer: "Pine",
+        Eiche: "Oak",
+        Birke: "Birch",
+        Kastanie: "Chestnut",
+        Margerite: "Oxeye Daisy",
+        Mohn: "Poppy",
+        Ringelblume: "Marigold",
+        Thymian: "Thyme",
+        Salbei: "Sage",
+        Hortensie: "Hydrangea",
+        Efeu: "Ivy"
+      };
+
+      const plants = {
+        Gänseblümchen: {
+          de: [
+            "Das Gänseblümchen blüht bei mildem Wetter fast das ganze Jahr.",
+            "Die Blütenkörbchen richten sich häufig nach dem Licht aus.",
+            "Es wächst oft auf Wiesen und kurz gehaltenen Rasenflächen."
+          ],
+          en: [
+            "Daisies bloom almost all year round in mild weather.",
+            "Their flower heads frequently turn toward the light.",
+            "They often grow on meadows and short lawns."
+          ]
+        },
+        Löwenzahn: {
+          de: [
+            "Der Löwenzahn besitzt eine kräftige Pfahlwurzel.",
+            "Aus den gelben Blüten entwickeln sich die bekannten Pusteblumen.",
+            "Seine Samen werden durch den Wind verbreitet."
+          ],
+          en: [
+            "Dandelions have a strong taproot.",
+            "The yellow flowers develop into familiar puffballs.",
+            "Their seeds are dispersed by the wind."
+          ]
+        },
+        Rotbuche: {
+          de: [
+            "Die Rotbuche ist in Mitteleuropa eine heimische Baumart.",
+            "Ihre Blätter sind im Austrieb besonders frisch grün.",
+            "Buchen können sehr schattige Wälder bilden."
+          ],
+          en: [
+            "The European beech is a native tree species in Central Europe.",
+            "Its leaves are a particularly fresh green when budding.",
+            "Beeches can form very shady forests."
+          ]
+        },
+        Farn: {
+          de: [
+            "Farne bilden keine Blüten oder Samen.",
+            "Sie vermehren sich über Sporen.",
+            "Viele Farnarten bevorzugen schattige und feuchte Standorte."
+          ],
+          en: [
+            "Ferns do not produce flowers or seeds.",
+            "They reproduce via spores.",
+            "Many fern species prefer shady and moist habitats."
+          ]
+        },
+        Lavendel: {
+          de: [
+            "Lavendel ist für seinen aromatischen Duft bekannt.",
+            "Die violetten Blüten ziehen viele bestäubende Insekten an.",
+            "Er bevorzugt sonnige Standorte und eher durchlässigen Boden."
+          ],
+          en: [
+            "Lavender is known for its aromatic scent.",
+            "Its purple flowers attract many pollinating insects.",
+            "It prefers sunny spots and well-drained soil."
+          ]
+        },
+        Sonnenblume: {
+          de: [
+            "Sonnenblumen können sehr hoch wachsen.",
+            "Ihre Blüten bestehen aus vielen einzelnen kleinen Blüten.",
+            "Die Samen dienen Vögeln und Menschen als Nahrung."
+          ],
+          en: [
+            "Sunflowers can grow very tall.",
+            "Their flower heads consist of many individual tiny florets.",
+            "Their seeds serve as food for both birds and humans."
+          ]
+        },
+        Rose: {
+          de: [
+            "Rosen gehören zur Familie der Rosengewächse.",
+            "Viele Sorten duften besonders intensiv.",
+            "Die Hagebutten einiger Rosenarten sind reich an Vitamin C."
+          ],
+          en: [
+            "Roses belong to the Rosaceae family.",
+            "Many varieties have a particularly intense fragrance.",
+            "The rose hips of some species are rich in vitamin C."
+          ]
+        },
+        Schneeglöckchen: {
+          de: [
+            "Schneeglöckchen blühen oft schon im späten Winter.",
+            "Sie wachsen häufig an halbschattigen Standorten.",
+            "Alle Pflanzenteile sind giftig."
+          ],
+          en: [
+            "Snowdrops often bloom as early as late winter.",
+            "They frequently grow in partially shaded locations.",
+            "All parts of the plant are poisonous."
+          ]
+        },
+        Ahorn: {
+          de: [
+            "Ahornblätter besitzen meist eine charakteristische gelappte Form.",
+            "Die Früchte tragen paarige Flügel und drehen sich beim Fallen.",
+            "Ahornarten zeigen im Herbst oft kräftige Blattfarben."
+          ],
+          en: [
+            "Maple leaves usually have a characteristic lobed shape.",
+            "Their fruits bear paired wings and spin as they fall.",
+            "Maple species often display vibrant leaf colors in autumn."
+          ]
+        },
+        Kiefer: {
+          de: [
+            "Kiefern besitzen nadelförmige Blätter.",
+            "Viele Arten kommen mit trockenen und nährstoffarmen Böden zurecht.",
+            "Ihre Samen sitzen in Zapfen."
+          ],
+          en: [
+            "Pines have needle-shaped leaves.",
+            "Many species thrive in dry, nutrient-poor soils.",
+            "Their seeds sit inside cones."
+          ]
+        },
+        Eiche: {
+          de: [
+            "Eichen können mehrere hundert Jahre alt werden.",
+            "Ihre Früchte heißen Eicheln.",
+            "Viele Tierarten nutzen Eichen als Lebensraum."
+          ],
+          en: [
+            "Oaks can live for several hundred years.",
+            "Their fruits are called acorns.",
+            "Many animal species use oaks as a habitat."
+          ]
+        },
+        Birke: {
+          de: [
+            "Birken besitzen eine charakteristische helle Rinde.",
+            "Sie sind häufig Pionierbäume.",
+            "Ihre Blätter sind meist dreieckig bis rautenförmig."
+          ],
+          en: [
+            "Birches have a characteristic pale bark.",
+            "They are often pioneer trees.",
+            "Their leaves are usually triangular to diamond-shaped."
+          ]
+        },
+        Kastanie: {
+          de: [
+            "Kastanien besitzen große, handförmige Blätter.",
+            "Ihre Früchte liegen in stacheligen Hüllen.",
+            "Die Blüten stehen in auffälligen aufrechten Blütenständen."
+          ],
+          en: [
+            "Chestnuts have large, palm-shaped leaves.",
+            "Their fruits are enclosed in spiky husks.",
+            "The flowers grow in striking upright clusters."
+          ]
+        },
+        Margerite: {
+          de: [
+            "Margeriten gehören zu den Korbblütlern.",
+            "Sie wachsen häufig auf Wiesen.",
+            "Ihre Blüten besitzen eine gelbe Mitte und weiße Zungenblüten."
+          ],
+          en: [
+            "Oxeye daisies belong to the Asteraceae family.",
+            "They commonly grow in meadows.",
+            "Their flowers have a yellow center and white ray florets."
+          ]
+        },
+        Mohn: {
+          de: [
+            "Klatschmohn besitzt auffällige rote Blüten.",
+            "Seine Blütenblätter sind sehr empfindlich.",
+            "Die Samen befinden sich in einer kapselartigen Frucht."
+          ],
+          en: [
+            "Common poppies have striking red blossoms.",
+            "Their petals are very delicate.",
+            "The seeds are contained inside a capsule-like fruit."
+          ]
+        },
+        Ringelblume: {
+          de: [
+            "Ringelblumen blühen meist orange oder gelb.",
+            "Sie werden häufig als Gartenpflanzen kultiviert.",
+            "Ihre Blüten sind essbar."
+          ],
+          en: [
+            "Marigolds usually bloom in orange or yellow.",
+            "They are widely cultivated as garden plants.",
+            "Their petals are edible."
+          ]
+        },
+        Thymian: {
+          de: [
+            "Thymian ist ein aromatischer Halbstrauch.",
+            "Er bevorzugt sonnige und trockene Standorte.",
+            "Seine Blüten werden von Insekten besucht."
+          ],
+          en: [
+            "Thyme is an aromatic subshrub.",
+            "It prefers sunny and dry locations.",
+            "Its flowers are visited by insects."
+          ]
+        },
+        Salbei: {
+          de: [
+            "Salbei besitzt aromatische Blätter.",
+            "Die Blüten werden gerne von Bienen besucht.",
+            "Viele Arten bevorzugen sonnige Standorte."
+          ],
+          en: [
+            "Sage has aromatic leaves.",
+            "Its flowers are popular with bees.",
+            "Many species prefer sunny habitats."
+          ]
+        },
+        Hortensie: {
+          de: [
+            "Hortensien sind für ihre großen Blütenstände bekannt.",
+            "Manche Sorten verändern ihre Blütenfarbe abhängig vom Boden-pH-Wert.",
+            "Sie bevorzugen häufig halbschattige Standorte."
+          ],
+          en: [
+            "Hydrangeas are known for their large flower heads.",
+            "Some varieties change flower color depending on soil pH.",
+            "They often prefer partially shaded locations."
+          ]
+        },
+        Efeu: {
+          de: [
+            "Efeu ist eine immergrüne Kletterpflanze.",
+            "Er kann an Bäumen und Mauern wachsen.",
+            "Seine späten Blüten bieten Insekten Nahrung."
+          ],
+          en: [
+            "Ivy is an evergreen climbing plant.",
+            "It can grow up trees and walls.",
+            "Its late blossoms provide food for insects."
+          ]
+        }
+      };
+
+      function displayPlantName(deName) {
+        if (!deName) return "";
+        return currentLang() === "en" && plantNamesEn[deName]
+          ? plantNamesEn[deName]
+          : deName;
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(STORE)) {
+              req.result.createObjectStore(STORE, {
+                keyPath: "id",
+                autoIncrement: true,
+              });
+            }
+          };
+
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      let entries = [];
+      let currentId = null;
+
+      async function load() {
+        const db = await openDB();
+
+        try {
+          entries = await new Promise((resolve, reject) => {
+            const req = db.transaction(STORE).objectStore(STORE).getAll();
+
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        } finally {
+          db.close();
+        }
+
+        render();
+      }
+
+      function render() {
+        const lang = currentLang();
+        const t = G_TEXT[lang];
+        const dateLocale = lang === "en" ? "en-US" : "de-DE";
+
+        const grid = document.getElementById("grid");
+        grid.innerHTML = "";
+
+        document.getElementById("count").textContent =
+          entries.length +
+          " " +
+          (entries.length === 1 ? t.entrySingular : t.entryPlural);
+
+        const emptyEl = document.getElementById("empty");
+        emptyEl.innerHTML = t.emptyHtml;
+        emptyEl.style.display = entries.length ? "none" : "block";
+
+        entries
+          .slice()
+          .reverse()
+          .forEach((e) => {
+            const url = URL.createObjectURL(e.photo);
+
+            const card = document.createElement("article");
+            card.className = "entry";
+
+            const img = document.createElement("img");
+            img.alt = t.yourDrawing;
+            img.src = url;
+
+            const info = document.createElement("div");
+            info.className = "entry-info";
+
+            const title = document.createElement("div");
+            title.className = "entry-title";
+            title.textContent = e.plant
+              ? displayPlantName(e.plant)
+              : t.ownDiscovery;
+
+            const meta = document.createElement("div");
+            meta.className = "entry-meta";
+            meta.textContent =
+              new Date(e.date).toLocaleDateString(dateLocale) +
+              " · " +
+              e.location;
+
+            info.append(title, meta);
+            card.append(img, info);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-entry";
+            deleteButton.type = "button";
+            deleteButton.textContent = "×";
+            deleteButton.title = t.deleteTitle;
+            deleteButton.setAttribute("aria-label", t.deleteTitle);
+
+            deleteButton.addEventListener("click", async (event) => {
+              event.stopPropagation();
+              await deleteEntry(e.id);
+            });
+
+            card.appendChild(deleteButton);
+
+            card.addEventListener("click", () => {
+              openDetail(e.id);
+            });
+
+            grid.appendChild(card);
+          });
+      }
+
+      async function deleteEntry(id) {
+        const t = G_TEXT[currentLang()];
+        const confirmed = confirm(t.deleteConfirm);
+
+        if (!confirmed) return;
+
+        let db;
+
+        try {
+          db = await openDB();
+
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, "readwrite");
+            tx.objectStore(STORE).delete(id);
+
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+          });
+
+          if (currentId === id) {
+            document.getElementById("detail").style.display = "none";
+            currentId = null;
+          }
+
+          await load();
+        } catch (error) {
+          console.error("Fehler beim Löschen:", error);
+          alert(t.deleteError);
+        } finally {
+          if (db) db.close();
+        }
+      }
+
+      function openDetail(id) {
+        currentId = id;
+        const lang = currentLang();
+        const t = G_TEXT[lang];
+        const dateLocale = lang === "en" ? "en-US" : "de-DE";
+
+        const e = entries.find((x) => x.id === id);
+        if (!e) return;
+
+        document.getElementById("detail").style.display = "flex";
+
+        document.getElementById("detailTitle").textContent = e.plant
+          ? displayPlantName(e.plant)
+          : t.yourDrawing;
+
+        document.getElementById("detailImage").src = URL.createObjectURL(
+          e.photo,
+        );
+
+        document.getElementById("detailMeta").textContent =
+          new Date(e.date).toLocaleDateString(dateLocale) +
+          " · " +
+          e.location +
+          (e.challenge ? " · " + e.challenge : "");
+
+        const select = document.getElementById("plant");
+        select.innerHTML = `<option value="">${t.selectPlantPlaceholder}</option>`;
+
+        Object.keys(plants).forEach((name) => {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = displayPlantName(name);
+          select.appendChild(option);
+        });
+
+        select.value = e.plant || "";
+        showFacts(e.plant || "");
+
+        document.getElementById("detailStatus").textContent = "";
+      }
+
+      function showFacts(name) {
+        const lang = currentLang();
+        const t = G_TEXT[lang];
+        const box = document.getElementById("facts");
+
+        if (!name || !plants[name]) {
+          box.hidden = true;
+          box.innerHTML = "";
+          return;
+        }
+
+        box.hidden = false;
+
+        const heading = document.createElement("strong");
+        heading.textContent = t.factsHeading + displayPlantName(name);
+
+        const list = document.createElement("ul");
+
+        plants[name][lang].forEach((fact) => {
+          const li = document.createElement("li");
+          li.textContent = fact;
+          list.appendChild(li);
+        });
+
+        box.replaceChildren(heading, list);
+      }
+
+      document.getElementById("plant").addEventListener("change", (e) => {
+        showFacts(e.target.value);
+      });
+
+      document
+        .getElementById("savePlant")
+        .addEventListener("click", async () => {
+          const t = G_TEXT[currentLang()];
+          const name = document.getElementById("plant").value;
+
+          if (!name) {
+            document.getElementById("detailStatus").textContent =
+              t.selectPlantFirst;
+            return;
+          }
+
+          let db;
+
+          try {
+            db = await openDB();
+
+            const entry = entries.find((x) => x.id === currentId);
+            if (!entry) return;
+
+            await new Promise((resolve, reject) => {
+              const tx = db.transaction(STORE, "readwrite");
+
+              tx.objectStore(STORE).put({
+                ...entry,
+                plant: name,
+              });
+
+              tx.oncomplete = resolve;
+              tx.onerror = () => reject(tx.error);
+              tx.onabort = () => reject(tx.error);
+            });
+
+            document.getElementById("detailStatus").textContent = t.plantSaved;
+          } catch (error) {
+            console.error("Fehler beim Speichern:", error);
+            document.getElementById("detailStatus").textContent =
+              t.plantSaveError;
+          } finally {
+            if (db) db.close();
+          }
+
+          await load();
+          openDetail(currentId);
+        });
+
+      document.getElementById("closeDetail").addEventListener("click", () => {
+        document.getElementById("detail").style.display = "none";
+        currentId = null;
+      });
+
+      window.addEventListener("najo:language-changed", () => {
+        render();
+        if (currentId !== null) {
+          openDetail(currentId);
+        }
+      });
+
+      load().catch((error) => {
+        console.error("Galerie konnte nicht geladen werden:", error);
+        document.getElementById("empty").textContent =
+          G_TEXT[currentLang()].loadError;
+      });
+    </script>
+  </body>
+</html>
